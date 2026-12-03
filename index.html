@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Calculadora Abastece &amp; Ganha · Dezembro de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{--page:#f5f5f5;--card:#fff;--ink:#222;--muted:#6b6b6b;--line:#e5e5e5;--accent:#cf4023;--t1:#fbe3da;--t2:#f3a48e;--t3:#cf4023;--soft:#fdf1ec}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 Nunito,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:0 auto;padding:26px 24px 30px}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:25px;font-weight:800;margin:0 0 6px;line-height:1.2}
+.lead{margin:0;color:#444;max-width:660px}
+.file{font-size:13px;color:var(--muted);margin-bottom:8px;text-align:right}
+.link{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.btn{font:inherit;font-weight:800;border:1px solid #c9c9c9;background:#fff;color:var(--ink);border-radius:6px;padding:10px 18px;cursor:pointer;transition:background .12s,transform .08s}
+.btn:hover{background:#f0f0f0}.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}.btn.p:hover{background:#b8371d}
+.lab{font-size:12px;font-weight:800;letter-spacing:.06em;color:#555;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+
+/* tela inicial */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.drop{border:2px dashed #c4c4c4;border-radius:8px;background:#fafafa;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:34px;min-height:340px}
+.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop h2{margin:0;font-size:20px;font-weight:800}
+.drop p{margin:0;color:var(--muted)}
+.drop .small{font-size:13px}
+.err{color:#a3240c;font-weight:700;max-width:440px}
+
+/* cálculo rápido */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:24px;font-weight:800;color:var(--ink);background:#f5f5f5;border:1px solid var(--line);border-radius:6px;padding:9px 14px}
+.res{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin-top:18px;min-height:62px}
+.big{font-size:46px;font-weight:900;color:var(--accent);line-height:1.05;white-space:nowrap}
+.big.none{color:var(--ink)}
+.res p{margin:0}.muted{color:var(--muted)}
+.msg{background:#f5f5f5;border-radius:6px;padding:14px 16px;margin:18px 0 0}
+.bar{position:relative;height:16px;border-radius:8px;background:#dcdcdc;display:flex;margin:38px 0 34px}
+.bar i{display:block;height:100%}.bar i:first-child{border-radius:8px 0 0 8px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800}
+.mk.dn span{top:calc(100% + 3px)}.mk.up span{bottom:calc(100% + 3px)}
+.pin{position:absolute;bottom:calc(100% + 6px);transform:translateX(-50%);font-weight:800;font-size:13px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;margin-left:-1px;background:var(--accent)}
+.fillq{position:absolute;left:0;top:0;bottom:0;border-radius:8px;overflow:hidden;display:flex}
+.end{position:absolute;right:0;top:calc(100% + 9px);font-size:12px;font-weight:800}
+.tt{width:100%;border-collapse:collapse}
+.tt td{border-top:1px solid var(--line);padding:8px 10px;font-size:14px}
+.tt td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.tt tr.hit td{background:var(--t1);font-weight:800}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+details.metas{margin-top:16px}
+details.metas summary{cursor:pointer;font-weight:700;padding:4px 0}
+.metas .fields{grid-template-columns:repeat(3,1fr);margin-top:8px}
+.metas input{font-size:17px;padding:7px 10px}
+.metas label{font-weight:400;font-size:13px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+/* planilha carregada */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;min-width:0}
+.kpi .l{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.kpi .n{font-size:28px;font-weight:800;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .n small{font-size:14px;font-weight:400;color:var(--muted)}
+.kpi .s{color:var(--muted);font-size:13px}
+.kpi select{font:inherit;font-weight:700;max-width:100%;margin-top:4px}
+.panel h2{font-size:17px;font-weight:800;margin:0 0 6px}
+.legend{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:12.5px;color:#555;margin-bottom:20px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.tier{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.th{padding:14px 16px}
+.th .from{font-size:14px}.th .cl{font-size:12px;margin-top:8px}
+.th .cr{font-size:31px;font-weight:900;line-height:1.15}
+.th .cnt{font-size:12.5px;margin-top:2px}
+.k0 .th{background:var(--t1)}.k1 .th{background:var(--t2)}.k2 .th{background:var(--t3);color:#fff}
+.k1{border-color:var(--t2)}.k2{border-color:var(--t3)}
+.badge{float:right;font-size:10.5px;font-weight:800;letter-spacing:.05em;border:1.5px solid currentColor;border-radius:4px;padding:3px 7px;margin-left:8px}
+.lh{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);padding:8px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fafafa}
+.g{border-bottom:1px solid #efefef}.g:last-child{border-bottom:0}
+.g summary{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;cursor:pointer;list-style:none}
+.g summary::-webkit-details-marker{display:none}
+.g summary:hover{background:#f7f7f7}
+.g .n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g[open] .n{white-space:normal}
+.g small{display:block;color:var(--muted);font-size:12px}
+.g .q{font-weight:800;white-space:nowrap}
+.g.new{background:var(--soft)}.g.new summary:hover{background:#fbe6dd}
+.g.new .q::before{content:"+ ";color:var(--accent)}
+.v{display:flex;justify-content:space-between;gap:12px;padding:4px 16px 4px 30px;font-size:13px;color:#555}
+.v:last-child{padding-bottom:10px}
+.v span:last-child{white-space:nowrap;font-weight:700}
+.quickwrap{margin-top:16px}
+.quickwrap>summary{cursor:pointer;font-weight:800;padding:6px 0}
+footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.two,.kpis,.tiers,.fields{grid-template-columns:1fr}.file{text-align:left}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Calculadora Abastece &amp; Ganha · Dezembro de 2026</h1>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div id="actions" hidden>
+      <div class="file"><span id="fname"></span> · <button class="link" id="swap">trocar planilha</button></div>
+      <div class="acts">
+        <button class="btn" id="copy">Copiar explicação</button>
+        <button class="btn" id="pdf">Baixar PDF</button>
+        <button class="btn p" id="xls">Baixar Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="file" accept=".xlsx" hidden>
+
+  <div class="two" id="home">
+    <div class="drop" id="drop">
+      <h2>Suba a planilha do DataSuite</h2>
+      <p>Relatório Abastecimento RM em .xlsx.<br>Arraste o arquivo para cá ou escolha no computador.</p>
+      <button class="btn p" id="pick">Escolher planilha</button>
+      <p class="small">O arquivo é lido só neste navegador e não é enviado a nenhum servidor.</p>
+      <p class="err" id="err" role="alert" hidden></p>
+    </div>
+    <div id="quickslot"></div>
+  </div>
+
+  <div id="loaded" hidden>
+    <div class="lab">SELLER E NECESSIDADE</div>
+    <div class="kpis" id="kpis"></div>
+    <div class="lab">CENÁRIOS DE ENVIO</div>
+    <div class="card panel" id="panel"></div>
+    <details class="quickwrap" id="quickwrap"><summary>Cálculo rápido, sem planilha</summary><div id="quickslot2"></div></details>
+  </div>
+
+  <section class="card" id="quick" aria-label="Cálculo rápido">
+    <div class="lab" style="margin-top:0">CÁLCULO RÁPIDO</div>
+    <div class="fields">
+      <div><label for="need">Necessidade total (un.)</label><input id="need" type="text" inputmode="numeric" autocomplete="off" value="8.129"></div>
+      <div><label for="sent">Unidades que o seller vai enviar</label><input id="sent" type="text" inputmode="numeric" autocomplete="off" value="5.000"></div>
+    </div>
+    <div id="qres" aria-live="polite"></div>
+    <details class="metas">
+      <summary>Metas por faixa (padrão 50 / 60 / 70%)</summary>
+      <div class="fields">
+        <div><label for="m1">Faixa 1, acima de (%)</label><input id="m1" type="text" inputmode="decimal" value="50"></div>
+        <div><label for="m2">Faixa 2, acima de (%)</label><input id="m2" type="text" inputmode="decimal" value="60"></div>
+        <div><label for="m3">Faixa 3, acima de (%)</label><input id="m3" type="text" inputmode="decimal" value="70"></div>
+      </div>
+      <p class="hint">Altere só se as metas deste seller forem diferentes. Vale também para os cenários da planilha.</p>
+    </details>
+  </section>
+
+  <footer><span>Criado por Gabriella Bejo</span><span>Conta o que for recebido no CD em dezembro. Cada modelo conta até a quantidade solicitada.</span></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+<script>
+// [mínimo, máximo, crédito Faixa 1, Faixa 2, Faixa 3]
+const BANDS=[[200,299,200,350,600],[300,399,300,500,900],[400,499,350,600,1100],[500,649,450,800,1400],
+[650,799,550,950,1700],[800,999,700,1200,2100],[1000,1299,850,1400,2500],[1300,1699,1200,2000,3500],
+[1700,2199,1300,2300,4000],[2200,2999,1800,3100,5500],[3000,3999,2300,4000,7000],[4000,5499,3000,5100,9000],
+[5500,7499,4000,6800,12000],[7500,9999,5000,8500,15000],[10000,13999,6700,11300,20000],
+[14000,19999,11700,19800,35000],[20000,29999,15000,25500,45000],[30000,49999,16700,28300,50000],
+[50000,89999,18300,31200,55000],[90000,Infinity,20000,34000,60000]];
+const MES='Dezembro de 2026';
+const $=id=>document.getElementById(id);
+const nf=n=>Math.round(n).toLocaleString('pt-BR');
+const brl=n=>'R$ '+nf(n);
+const pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const pctS=n=>String(n).replace('.',',')+'%';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toInt=s=>{const d=String(s).replace(/\D/g,'');return d?parseInt(d,10):NaN};
+const bandOf=n=>BANDS.find(b=>n>=b[0]&&n<=b[1]);
+const bandLabel=b=>b[1]===Infinity?nf(b[0])+' un. ou mais':'entre '+nf(b[0])+' e '+nf(b[1])+' un.';
+// "acima de X%": primeira unidade inteira que ultrapassa a meta
+const minsOf=(need,metas)=>metas.map(m=>Math.floor(need*m/100+1e-9)+1);
+
+let METAS=[50,60,70];
+let DATA=null;   // {file, shops:[{id,name,rows}], cur}
+let VIEW=null;   // cenário calculado do seller atual
+
+function readMetas(){
+  const v=['m1','m2','m3'].map(id=>parseFloat($(id).value.replace(',','.')));
+  if(v.some(x=>isNaN(x)||x<=0||x>=100)||!(v[0]<v[1]&&v[1]<v[2]))return null;
+  return v;
+}
+
+/* ---------- cálculo rápido ---------- */
+function quick(){
+  const need=toInt($('need').value),sent=toInt($('sent').value),metas=readMetas(),out=$('qres');
+  if(!metas){out.innerHTML='<p class="msg">As metas precisam ser crescentes e menores que 100%: Faixa 1 menor que Faixa 2, menor que Faixa 3.</p>';return}
+  if(isNaN(need)){out.innerHTML='<p class="msg">Informe a necessidade total do seller.</p>';return}
+  const band=bandOf(need);
+  if(!band){out.innerHTML='<p class="msg">O programa começa em 200 unidades de necessidade. Abaixo disso não há crédito.</p>';return}
+  const s=isNaN(sent)?0:sent,mins=minsOf(need,metas),share=s/need*100;
+  let tier=0;mins.forEach((u,i)=>{if(s>=u)tier=i+1});
+  const credit=tier?band[1+tier]:0;
+  const next=tier<3?`Faltam ${nf(mins[tier]-s)} un. para a Faixa ${tier+1} (${brl(band[2+tier])}).`:'Faixa máxima atingida.';
+  const cl=Math.max(0,Math.min(100,share));
+  const seg=[Math.min(cl,metas[0]),Math.max(0,Math.min(cl,metas[1])-metas[0]),Math.max(0,Math.min(cl,metas[2])-metas[1]),Math.max(0,cl-metas[2])];
+  out.innerHTML=`<div class="res"><div class="big ${tier?'':'none'}">${brl(credit)}</div>
+  <div><p>${tier?`Atinge a <b>Faixa ${tier}</b>`:'<b>Não atinge nenhuma faixa</b>'} com ${pct(share)} da necessidade.</p><p class="muted">${next}</p></div></div>
+  <div class="bar"><div class="fillq" style="width:${cl}%"><i style="flex:${seg[0]};background:var(--t1)"></i><i style="flex:${seg[1]};background:var(--t2)"></i><i style="flex:${seg[2]+seg[3]};background:var(--t3)"></i></div>
+  <div class="pin" style="left:${Math.max(4,Math.min(96,share))}%">${pct(share)}</div>
+  ${metas.map((m,i)=>`<div class="mk dn" style="left:${m}%"><span>F${i+1}</span></div>`).join('')}</div>
+  <table class="tt">${mins.map((u,i)=>`<tr class="${tier===i+1?'hit':''}"><td><span class="sw" style="background:var(--t${i+1})"></span>Faixa ${i+1} · a partir de ${nf(u)} un. (acima de ${pctS(metas[i])})</td><td>${brl(band[2+i])}</td></tr>`).join('')}</table>
+  <p class="hint">Necessidade ${bandLabel(band)}.</p>`;
+}
+function fmtThousands(e){const n=toInt(e.target.value);e.target.value=isNaN(n)?'':nf(n)}
+
+/* ---------- leitura da planilha ---------- */
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const cellVal=v=>{
+  if(v&&typeof v==='object'&&!(v instanceof Date)){
+    if(v.result!==undefined)return v.result;
+    if(v.richText)return v.richText.map(t=>t.text).join('');
+    if(v.text!==undefined)return v.text;
+    return '';
+  }
+  return v;
+};
+const COLS={shopId:['shop id'],shop:['shop name'],itemId:['item id'],item:['item name'],modelId:['model id'],model:['model name'],
+  sku:['id sku do vendedor'],curva:['curva'],urg:['urgencia'],req:['qtd a solicitar']};
+const REQUIRED=['shop','item','req'];
+
+async function parseFile(buf){
+  if(!window.ExcelJS)throw new Error('Não foi possível carregar o leitor de planilhas. Verifique a internet e recarregue a página.');
+  const wb=new ExcelJS.Workbook();
+  try{await wb.xlsx.load(buf)}catch(e){throw new Error('Não consegui abrir o arquivo. Ele precisa ser o .xlsx baixado do DataSuite.')}
+  const ws=wb.worksheets[0];if(!ws)throw new Error('A planilha está vazia.');
+  const rows=[];ws.eachRow({includeEmpty:false},r=>rows.push(r.values.slice(1).map(cellVal)));
+  const hi=rows.findIndex(r=>r.some(c=>norm(c)==='qtd a solicitar'));
+  if(hi<0)throw new Error('Não encontrei a coluna "QTD a Solicitar". Confira se é o relatório Abastecimento RM do DataSuite.');
+  const head=rows[hi].map(norm),ix={};
+  for(const k in COLS)ix[k]=head.findIndex(h=>COLS[k].includes(h));
+  const miss=REQUIRED.filter(k=>ix[k]<0);
+  if(miss.length)throw new Error('Faltam colunas na planilha: '+miss.map(k=>({shop:'Shop Name',item:'Item Name',req:'QTD a Solicitar'}[k])).join(', ')+'.');
+  const get=(r,k)=>ix[k]<0?'':String(r[ix[k]]??'').trim();
+  const shops=new Map();
+  for(const r of rows.slice(hi+1)){
+    const item=get(r,'item'),req=Math.round(Number(r[ix.req]));
+    if(!item||!(req>0))continue;                       // pula totais e linhas sem quantidade
+    const id=get(r,'shopId')||get(r,'shop'),name=get(r,'shop').replace(/[ㅤ​]/g,'').trim()||id;
+    if(!shops.has(id))shops.set(id,{id,name,rows:[]});
+    shops.get(id).rows.push({itemId:get(r,'itemId')||item,item,modelId:get(r,'modelId'),model:get(r,'model'),sku:get(r,'sku'),curva:get(r,'curva'),urg:get(r,'urg'),req});
+  }
+  if(!shops.size)throw new Error('A planilha não tem itens com quantidade a solicitar.');
+  return [...shops.values()];
+}
+
+/* ---------- cenários ---------- */
+const URG={alta:0,media:1,baixa:2},CUR={a:0,b:1,c:2};
+function build(shop,metas){
+  const rows=shop.rows,need=rows.reduce((a,r)=>a+r.req,0),band=bandOf(need);
+  const ord=rows.map((r,i)=>i).sort((a,b)=>((URG[norm(rows[a].urg)]??3)-(URG[norm(rows[b].urg)]??3))||((CUR[norm(rows[a].curva)]??3)-(CUR[norm(rows[b].curva)]??3))||(rows[b].req-rows[a].req));
+  const mins=minsOf(need,metas);
+  const alloc=t=>{const q=rows.map(()=>0);let left=Math.min(t,need);for(const i of ord){if(left<=0)break;const x=Math.min(rows[i].req,left);q[i]=x;left-=x}return q};
+  const al=mins.map(alloc);
+  const groups=al.map(q=>{const m=new Map();for(const i of ord){if(!q[i])continue;const r=rows[i];if(!m.has(r.itemId))m.set(r.itemId,{id:r.itemId,name:r.item,q:0,models:[]});const g=m.get(r.itemId);g.q+=q[i];g.models.push({model:r.model||'Modelo único',q:q[i]})}return [...m.values()]});
+  return {shop,rows,ord,need,band,mins,al,groups,metas};
+}
+
+function renderLoaded(){
+  const metas=readMetas()||METAS;METAS=metas;
+  const shop=DATA.shops[DATA.cur];VIEW=build(shop,metas);
+  const {need,band,mins,al,groups,rows}=VIEW;
+  const picker=DATA.shops.length>1?`<select id="shopsel" aria-label="Seller">${DATA.shops.map((s,i)=>`<option value="${i}" ${i===DATA.cur?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:'';
+  $('kpis').innerHTML=`<div class="kpi"><div class="l">SELLER</div><div class="n" title="${esc(shop.name)}">${esc(shop.name)}</div><div class="s">${picker||('Shop ID '+esc(shop.id))}</div></div>
+  <div class="kpi"><div class="l">NECESSIDADE DO MÊS</div><div class="n">${nf(need)} <small>un.</small></div><div class="s">${rows.length} ${rows.length>1?'modelos':'modelo'} para abastecer</div></div>
+  <div class="kpi"><div class="l">CRÉDITO MÁXIMO DA FAIXA</div><div class="n">${band?brl(band[4]):'Sem crédito'}</div><div class="s">${band?'Necessidade '+bandLabel(band):'O programa começa em 200 un. de necessidade'}</div></div>`;
+  if(DATA.shops.length>1)$('shopsel').onchange=e=>{DATA.cur=+e.target.value;renderLoaded()};
+  ['copy','pdf','xls'].forEach(id=>$(id).disabled=!band);
+  if(!band){$('panel').innerHTML=`<p class="msg" style="margin:0">A necessidade deste seller é de ${nf(need)} un. O programa começa em 200 unidades; abaixo disso não há crédito.</p>`;return}
+  const tier=k=>{const nv=al[k].filter(x=>x).length,prev=k?new Map(groups[k-1].map(g=>[g.id,g.q])):null;
+    return `<div class="tier k${k}"><div class="th">${k===2?'<span class="badge">MELHOR RECOMPENSA</span>':''}<div class="from">Faixa ${k+1} · a partir de <b>${nf(mins[k])} un.</b></div><div class="cl">Crédito de Ads</div><div class="cr">${brl(band[2+k])}</div><div class="cnt">${groups[k].length} ${groups[k].length>1?'produtos':'produto'}, ${nv} ${nv>1?'modelos':'modelo'} · acima de ${pctS(metas[k])} da necessidade</div></div>
+    <div class="lh"><span>PRODUTO</span><span>ENVIAR (UN.)</span></div>`+groups[k].map(g=>`<details class="g ${prev&&(prev.get(g.id)||0)<g.q?'new':''}"><summary><span class="n">${esc(g.name)}<small>${g.models.length} ${g.models.length>1?'modelos':'modelo'}</small></span><span class="q">${nf(g.q)}</span></summary>${g.models.map(v=>`<div class="v"><span>${esc(v.model)}</span><span>${nf(v.q)}</span></div>`).join('')}</details>`).join('')+'</div>'};
+  $('panel').innerHTML=`<h2>Quanto mais o seller abastece, mais ele ganha</h2>
+  <div class="bar"><i style="width:${metas[0]}%;background:var(--t1)"></i><i style="width:${metas[1]-metas[0]}%;background:var(--t2)"></i><i style="width:${metas[2]-metas[1]}%;background:var(--t3)"></i>
+  ${[0,1,2].map(k=>`<div class="mk ${k===1?'dn':'up'}" style="left:${metas[k]}%"><span>${brl(band[2+k])} · ${nf(mins[k])} un.</span></div>`).join('')}<span class="end">Necessidade · ${nf(need)}</span></div>
+  <div class="legend"><span><span class="sw" style="background:var(--t1)"></span>Faixa 1 · ${nf(mins[0])} un.</span><span><span class="sw" style="background:var(--t2)"></span>Faixa 2 · mais ${nf(mins[1]-mins[0])} un.</span><span><span class="sw" style="background:var(--t3)"></span>Faixa 3 · mais ${nf(mins[2]-mins[1])} un.</span><span><span class="sw" style="background:#dcdcdc"></span>Restante da necessidade · ${nf(Math.max(0,need-mins[2]))} un.</span><span><span class="sw" style="background:var(--soft);border:1px solid var(--t2)"></span>Linha rosada: entra ou aumenta em relação à faixa anterior</span></div>
+  <div class="tiers">${[0,1,2].map(tier).join('')}</div>
+  <p class="hint">Sugestão de envio: primeiro os modelos de urgência alta e curva A. Outra combinação vale do mesmo jeito se o total for atingido. Clique em um produto para ver os modelos.</p>`;
+}
+
+function setState(loaded){
+  $('home').hidden=loaded;$('loaded').hidden=!loaded;$('actions').hidden=!loaded;
+  (loaded?$('quickslot2'):$('quickslot')).appendChild($('quick'));
+  $('lead').textContent=loaded?'Cenários de envio ao Full para o seller ganhar crédito de Ads em cada faixa. Cada modelo conta até a quantidade solicitada.'
+    :'Veja quanto o seller ganha em crédito de Ads conforme o que envia ao Full. Suba a planilha do DataSuite para montar os cenários por item ou faça um cálculo rápido com dois números.';
+}
+async function loadBuffer(buf,name){
+  const err=$('err');err.hidden=true;
+  try{
+    const shops=await parseFile(buf);
+    DATA={file:name,shops,cur:0};$('fname').textContent=name;
+    setState(true);renderLoaded();
+    $('need').value=nf(VIEW.need);$('sent').value='';quick();
+  }catch(e){setState(false);err.textContent=e.message;err.hidden=false}
+}
+window.__load=loadBuffer;
+function onFile(f){if(!f)return;if(!/\.xlsx$/i.test(f.name)){$('err').textContent='Escolha um arquivo .xlsx (o relatório baixado do DataSuite).';$('err').hidden=false;return}f.arrayBuffer().then(b=>loadBuffer(b,f.name))}
+
+/* ---------- saídas ---------- */
+const safe=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'seller';
+const fileBase=()=>'Abastece_Ganha_'+safe(VIEW.shop.name)+'_dez26';
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function flash(btn,txt){const o=btn.textContent;btn.textContent=txt;setTimeout(()=>btn.textContent=o,2200)}
+
+function explainText(){
+  const {shop,need,band,mins,groups,al}=VIEW;
+  return `Abastece & Ganha · ${MES}\nLoja: ${shop.name}\n\nSua necessidade de reposição no Full neste mês é de ${nf(need)} un. Conforme o total recebido no CD em dezembro, você ganha crédito de Ads:\n`+
+  [0,1,2].map(k=>`• Faixa ${k+1}: a partir de ${nf(mins[k])} un. recebidas = ${brl(band[2+k])} (${groups[k].length} produtos, ${al[k].filter(x=>x).length} modelos na sugestão)`).join('\n')+
+  `\n\nCada modelo conta até a quantidade solicitada; o que passar disso não soma para o crédito. A lista com a sugestão de itens e quantidades para cada faixa segue em anexo. Outra combinação de modelos vale do mesmo jeito, desde que o total da faixa seja atingido.`;
+}
+async function copyText(){
+  const t=explainText();
+  try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  flash($('copy'),'Explicação copiada');
+}
+
+async function makeExcel(){
+  const {shop,rows,ord,need,band,mins,al}=VIEW,FILL=['FFFBE3DA','FFF3A48E','FFCF4023'];
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Cenários');
+  const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+  ws.columns=[{width:58},{width:30},{width:30},{width:8},{width:11},{width:13},{width:15},{width:15},{width:15}];
+  ws.addRow([`Abastece & Ganha · ${MES}`]).font={bold:true,size:14};
+  ws.addRow(['Seller',shop.name,'','','','','Faixa 1','Faixa 2','Faixa 3']);
+  ws.addRow(['Necessidade total (un.)',need,'','','','Crédito de Ads',band[2],band[3],band[4]]);
+  ws.addRow(['Modelos solicitados',rows.length,'','','','Enviar a partir de',...mins]);
+  ws.addRow([]);
+  const hd=ws.addRow(['Produto','Modelo','SKU do vendedor','Curva','Urgência','Solicitado','Enviar Faixa 1','Enviar Faixa 2','Enviar Faixa 3']);
+  hd.eachCell(c=>{c.fill=fill('FF222222');c.font={bold:true,color:{argb:'FFFFFFFF'}}});
+  for(let r=2;r<=4;r++){ws.getCell(r,2).font={bold:true};ws.getCell(r,2).alignment={horizontal:'left'};ws.getCell(r,6).font={bold:true};
+    for(let k=0;k<3;k++){const c=ws.getCell(r,7+k);c.fill=fill(FILL[k]);c.font={bold:true,color:{argb:k===2?'FFFFFFFF':'FF222222'}};c.alignment={horizontal:'right'};if(r===3)c.numFmt='"R$" #,##0'}}
+  for(const i of ord){const r=rows[i],row=ws.addRow([r.item,r.model,r.sku,r.curva,r.urg,r.req,al[0][i],al[1][i],al[2][i]]);
+    for(let k=0;k<3;k++){const c=row.getCell(7+k);c.font=al[k][i]?{bold:true}:{color:{argb:'FFBBBBBB'}}}}
+  const tot=ws.addRow(['Total','','','','',need,...mins]);tot.font={bold:true};
+  for(let c=6;c<=9;c++)ws.getColumn(c).numFmt='#,##0';
+  ws.getCell('G3').numFmt=ws.getCell('H3').numFmt=ws.getCell('I3').numFmt='"R$" #,##0';
+  ws.views=[{state:'frozen',ySplit:6}];
+  for(let k=0;k<3;k++){
+    const s=wb.addWorksheet('Faixa '+(k+1));
+    s.columns=[{width:58},{width:30},{width:30},{width:16},{width:16},{width:13}];
+    s.addRow([`Faixa ${k+1} · ${shop.name}`]).font={bold:true,size:14};
+    s.addRow([`Enviar a partir de ${nf(mins[k])} un. para receber ${brl(band[2+k])} em crédito de Ads`]);
+    s.addRow([]);
+    const h=s.addRow(['Produto','Modelo','SKU do vendedor','Item ID','Model ID','Enviar (un.)']);
+    h.eachCell(c=>{c.fill=fill(FILL[k]);c.font={bold:true,color:{argb:k===2?'FFFFFFFF':'FF222222'}}});
+    for(const i of ord){if(!al[k][i])continue;const r=rows[i];s.addRow([r.item,r.model,r.sku,r.itemId,r.modelId,al[k][i]])}
+    s.addRow(['Total','','','','',mins[k]]).font={bold:true};
+    s.getColumn(6).numFmt='#,##0';s.views=[{state:'frozen',ySplit:4}];
+  }
+  const buf=await wb.xlsx.writeBuffer();
+  return new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+const latin=s=>String(s??'').replace(/[–—]/g,'-').replace(/[^\x20-\x7E -ÿ]/g,'').trim();
+function makePdf(){
+  const {shop,rows,ord,need,band,mins,al}=VIEW,doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),L=42,W=595.28-2*L;
+  const RGB=[[251,227,218],[243,164,142],[207,64,35]];
+  doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(34);doc.text(latin(`Abastece & Ganha · ${MES}`),L,56);
+  doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('Plano de envio ao Full para '+latin(shop.name),L,74);
+  doc.setFillColor(...RGB[2]);doc.rect(L,84,W,2.5,'F');
+  const facts=[[nf(need)+' un.','necessidade total'],[String(rows.length),'modelos solicitados'],[brl(band[4]),'crédito máximo em Ads']];
+  facts.forEach((f,i)=>{const x=L+i*150;doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(34);doc.text(f[0],x,110);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90);doc.text(f[1],x,123)});
+  const bw=(W-16)/3;
+  for(let k=0;k<3;k++){const x=L+k*(bw+8);doc.setFillColor(...RGB[k]);doc.roundedRect(x,136,bw,46,4,4,'F');doc.setTextColor(k===2?255:34);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(`Faixa ${k+1} · a partir de ${nf(mins[k])} un.`,x+10,153);
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(brl(band[2+k]),x+10,172)}
+  doc.setTextColor(50);doc.setFont('helvetica','normal');doc.setFontSize(9.5);
+  const para=doc.splitTextToSize('O crédito depende do total de unidades recebidas no CD em dezembro. Cada modelo conta até a quantidade solicitada; o que passar disso não soma. As colunas abaixo são uma sugestão de envio para cada faixa, e outra combinação de modelos vale do mesmo jeito se o total for atingido.',W);
+  doc.text(para,L,202);
+  const cut=(s,n)=>s.length>n?s.slice(0,n-3)+'...':s;
+  doc.autoTable({startY:202+para.length*12+4,margin:{left:L,right:L,bottom:54},
+    head:[['Produto e modelo','Solicitado','Faixa 1','Faixa 2','Faixa 3']],
+    body:ord.map(i=>{const r=rows[i];return [cut(latin(r.item),58)+(r.model?'\n'+cut(latin(r.model),58):''),nf(r.req),...al.map(q=>q[i]?nf(q[i]):'-')]})
+      .concat([['Total',nf(need),...mins.map(nf)]]),
+    styles:{font:'helvetica',fontSize:8.5,cellPadding:{top:4,bottom:4,left:5,right:5},textColor:34,lineColor:[232,232,232],lineWidth:{bottom:.6}},
+    headStyles:{fillColor:[34,34,34],textColor:255,fontStyle:'bold'},theme:'plain',
+    columnStyles:{0:{cellWidth:'auto'},1:{halign:'right',cellWidth:58},2:{halign:'right',cellWidth:52,fontStyle:'bold'},3:{halign:'right',cellWidth:52,fontStyle:'bold'},4:{halign:'right',cellWidth:52,fontStyle:'bold'}},
+    didParseCell:d=>{if(d.section==='head'&&d.column.index>0)d.cell.styles.halign='right';if(d.section==='body'&&d.column.index>1&&d.cell.raw==='-'){d.cell.styles.textColor=190;d.cell.styles.fontStyle='normal'}
+      if(d.section==='body'&&d.row.index===ord.length)d.cell.styles.fontStyle='bold'}});
+  const n=doc.getNumberOfPages(),today=new Date().toLocaleDateString('pt-BR');
+  for(let p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120);
+    doc.text(`Calculadora Abastece & Ganha · gerado em ${today}`,L,812);doc.text(`Página ${p} de ${n}`,L+W,812,{align:'right'})}
+  return doc.output('blob');
+}
+
+/* ---------- eventos ---------- */
+$('pick').onclick=()=>$('file').click();
+$('swap').onclick=()=>$('file').click();
+$('file').onchange=e=>{onFile(e.target.files[0]);e.target.value=''};
+const drop=$('drop');
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'||!e.relatedTarget)drop.classList.remove('over')}));
+document.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
+['need','sent'].forEach(id=>$(id).addEventListener('input',e=>{fmtThousands(e);quick()}));
+['m1','m2','m3'].forEach(id=>$(id).addEventListener('input',()=>{quick();if(DATA&&readMetas())renderLoaded()}));
+$('copy').onclick=copyText;
+$('xls').onclick=async()=>{try{download(await makeExcel(),fileBase()+'.xlsx')}catch(e){alert('Não foi possível gerar o Excel: '+e.message)}};
+$('pdf').onclick=()=>{try{download(makePdf(),fileBase()+'.pdf')}catch(e){alert('Não foi possível gerar o PDF: '+e.message)}};
+window.__out={makeExcel,makePdf,explainText};
+setState(false);quick();
+</script>
+</body>
+</html>
