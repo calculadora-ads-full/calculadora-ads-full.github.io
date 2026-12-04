@@ -295,7 +295,7 @@ footer{margin-top:var(--s5);color:var(--muted);font-size:12.5px;display:flex;jus
   <div class="two" id="home">
     <div class="drop" id="drop">
       <div class="xls" aria-hidden="true">XLSX</div>
-      <h2 id="dropTitle">Suba a planilha do DataSuite</h2>
+      <h2 id="dropTitle">Suba a planilha do DataSuite: AbastecimentoRM</h2>
       <p>Relatório Abastecimento RM em .xlsx.<br>Arraste o arquivo para cá ou escolha no computador.</p>
       <button class="btn p" id="pick"></button>
       <p class="small">O arquivo é lido só neste navegador e não é enviado a nenhum servidor.</p>
@@ -334,7 +334,7 @@ footer{margin-top:var(--s5);color:var(--muted);font-size:12.5px;display:flex;jus
     </details>
   </section>
 
-  <footer><span>Criado por Gabriella Bejo</span><span>Conta o total recebido no CD em dezembro. Necessidade e metas vêm da base fixada no dia 01.</span></footer>
+  <footer><span>Criado por Gabriella Bejo</span><span>Conta o recebido no CD em dezembro: cada modelo até o solicitado, curva A até 2x e curva B até 1,5x. Necessidade e metas vêm da base fixada no dia 01.</span></footer>
 </main>
 <div id="toasts"></div>
 
@@ -460,7 +460,7 @@ function explainText(){
   const {shop,need,band,mins,groups,al}=VIEW;
   return `Abastece & Ganha · ${MES}\nLoja: ${shop.name}\n\nSua necessidade de reposição no Full neste mês é de ${nf(need)} un. Conforme o total recebido no CD em dezembro, você ganha crédito de Ads:\n`+
   [0,1,2].map(k=>`• Faixa ${k+1}: a partir de ${nf(mins[k])} un. recebidas = ${brl(band[2+k])} (${groups[k].length} produtos, ${al[k].filter(x=>x).length} modelos na sugestão)`).join('\n')+
-  `\n\nConta o total de unidades recebidas no CD, somando todos os modelos. A lista com a sugestão de itens e quantidades para cada faixa segue em anexo. Outra combinação de modelos vale do mesmo jeito, desde que o total da faixa seja atingido.`;
+  `\n\nCada modelo conta até a quantidade solicitada. Em itens de curva A vale até o dobro do solicitado, e em curva B até uma vez e meia. O que passar disso não soma para o crédito. A lista com a sugestão de itens e quantidades para cada faixa segue em anexo. Outra combinação de modelos vale do mesmo jeito, desde que o total da faixa seja atingido.`;
 }
 async function makeExcel(){
   const {shop,rows,ord,need,band,mins,al}=VIEW,FILL=['FFFBE3DA','FFF3A48E','FFCF4023'];
@@ -512,7 +512,7 @@ function makePdf(){
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(`Faixa ${k+1} · a partir de ${nf(mins[k])} un.`,x+10,153);
     doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(brl(band[2+k]),x+10,172)}
   doc.setTextColor(50);doc.setFont('helvetica','normal');doc.setFontSize(9.5);
-  const para=doc.splitTextToSize('O crédito depende do total de unidades recebidas no CD em dezembro, somando todos os modelos. A necessidade do mês foi fixada no dia 01. As colunas abaixo são uma sugestão de envio para cada faixa, e outra combinação de modelos vale do mesmo jeito se o total for atingido.',W);
+  const para=doc.splitTextToSize('O crédito depende das unidades recebidas no CD em dezembro. Cada modelo conta até a quantidade solicitada. Em itens de curva A vale até o dobro do solicitado, e em curva B até uma vez e meia. O que passar disso não soma para o crédito. A necessidade do mês foi fixada no dia 01. As colunas abaixo são uma sugestão de envio para cada faixa, e outra combinação de modelos vale do mesmo jeito se o total for atingido.',W);
   doc.text(para,L,202);
   const cut=(s,n)=>s.length>n?s.slice(0,n-3)+'...':s;
   doc.autoTable({startY:202+para.length*12+4,margin:{left:L,right:L,bottom:54},
@@ -701,7 +701,7 @@ async function loadBuffer(buf,name,size){
     $('need').value=nf(VIEW.need);$('sent').value='';$('sid').value=VIEW.elegivel?VIEW.shop.id:'';$('sidHint').textContent='';if(VIEW.metas)['m1','m2','m3'].forEach((x,i)=>$(x).value=VIEW.metas[i]);quick();
     toast('Planilha processada: '+VIEW.shop.name+', '+VIEW.rows.length+(VIEW.rows.length>1?' modelos':' modelo'));
   }catch(e){setState(false);falha(e.message);toast('Não foi possível processar o arquivo','err')}
-  finally{drop.classList.remove('loading');$('dropTitle').textContent='Suba a planilha do DataSuite'}
+  finally{drop.classList.remove('loading');$('dropTitle').textContent='Suba a planilha do DataSuite: AbastecimentoRM'}
 }
 window.__load=loadBuffer;
 function onFile(f){if(!f)return;if(!/\.xlsx$/i.test(f.name)){falha('Escolha um arquivo .xlsx (o relatório baixado do DataSuite).');return}f.arrayBuffer().then(b=>loadBuffer(b,f.name,f.size))}
