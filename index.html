@@ -4,131 +4,296 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Calculadora Abastece &amp; Ganha · Dezembro de 2026</title>
+<meta name="theme-color" content="#EE4D2D">
+<title>Abastece &amp; Ganha · Dezembro de 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--page:#f5f5f5;--card:#fff;--ink:#222;--muted:#6b6b6b;--line:#e5e5e5;--accent:#cf4023;--t1:#fbe3da;--t2:#f3a48e;--t3:#cf4023;--soft:#fdf1ec}
+/* ===== tokens (ver DESIGN.md) ===== */
+:root{
+  --accent:#EE4D2D;--accent-hover:#D94325;--accent-soft:#FFF0EA;--accent-line:#FFD5C7;
+  --page:#F7F8FA;--card:#FFFFFF;--ink:#252A31;--muted:#737B86;--line:#E8EAED;--sunken:#FAFBFC;
+  --ok:#159B68;--ok-soft:#E8F6F0;--warn:#E7A23B;--warn-ink:#8A5A0B;--warn-soft:#FDF4E3;--danger:#D94A4A;--danger-ink:#B23232;
+  --t1:#FFE3D8;--t2:#FFB9A3;--t3:#EE4D2D;
+  --r-card:12px;--r-ctl:10px;--r-sm:6px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;
+  --sh-card:0 1px 2px rgba(37,42,49,.04);
+  --sh-float:0 1px 2px rgba(37,42,49,.06),0 10px 28px -10px rgba(37,42,49,.22);
+  --d-micro:140ms;--d-hover:170ms;--d-expand:220ms;--d-ctx:260ms;
+  --e-out:cubic-bezier(.22,.8,.3,1);--e-inout:cubic-bezier(.6,0,.3,1);--e-press:cubic-bezier(.3,0,.5,1);
+}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 Nunito,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1320px;margin:0 auto;padding:26px 24px 30px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.005em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#FFE9E0 0,var(--page) 280px) no-repeat var(--page)}
+main{max-width:1320px;margin:0 auto;padding:22px 24px 40px}
 [hidden]{display:none!important}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:25px;font-weight:800;margin:0 0 6px;line-height:1.2}
-.lead{margin:0;color:#444;max-width:660px}
-.file{font-size:13px;color:var(--muted);margin-bottom:8px;text-align:right}
-.link{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.btn{font:inherit;font-weight:800;border:1px solid #c9c9c9;background:#fff;color:var(--ink);border-radius:6px;padding:10px 18px;cursor:pointer;transition:background .12s,transform .08s}
-.btn:hover{background:#f0f0f0}.btn:active{transform:translateY(1px)}
-.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}.btn.p:hover{background:#b8371d}
-.lab{font-size:12px;font-weight:800;letter-spacing:.06em;color:#555;margin:20px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--muted)}
 
-/* tela inicial */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
-.drop{border:2px dashed #c4c4c4;border-radius:8px;background:#fafafa;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:34px;min-height:340px}
-.drop.over{border-color:var(--accent);background:var(--soft)}
-.drop h2{margin:0;font-size:20px;font-weight:800}
+/* ===== cabeçalho ===== */
+.top{min-height:48px;margin-bottom:var(--s5)}
+.brand{display:flex;align-items:center;gap:var(--s3)}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(180deg,#F26041,var(--accent));display:grid;place-items:center;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(190,50,20,.45)}
+.mark .ic{width:18px;height:18px;stroke-width:2.2}
+h1{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0}
+.crumb{color:var(--muted);font-size:13px;margin-top:6px;display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;max-width:calc(100% - 520px)}
+.crumb b{color:var(--ink);font-weight:600}
+.crumb i{width:3px;height:3px;border-radius:50%;background:#B9BEC6;flex:none}
+.crumb .fn{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.link:hover{color:var(--accent-hover)}
+
+/* ===== material: vidro (só em camadas que flutuam sobre conteúdo) ===== */
+.glass{background:rgba(255,255,255,.64);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(37,42,49,.04),var(--sh-float)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.96)}}
+.toolbar{position:fixed;top:14px;right:max(24px,calc((100vw - 1320px)/2 + 24px));z-index:20;display:flex;gap:var(--s1);padding:5px;border-radius:14px}
+.gb{font:600 13.5px/1 Inter,Arial,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:var(--r-ctl);padding:10px 12px;display:flex;gap:7px;align-items:center;cursor:pointer;white-space:nowrap;
+  transition:background var(--d-hover) var(--e-out),transform var(--d-micro) var(--e-press)}
+.gb:hover{background:rgba(37,42,49,.07)}
+.gb:active{transform:scale(.97)}
+.gb .sm{display:none}
+.gb.pri{color:#fff;background:linear-gradient(180deg,#F26041,var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(190,50,20,.5)}
+.gb.pri:hover{background:linear-gradient(180deg,#EE4D2D,var(--accent-hover))}
+.gb:disabled,.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+[aria-busy=true]{cursor:progress!important}
+[aria-busy=true] .ic{display:none}
+[aria-busy=true]::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== botões ===== */
+.btn{font:600 14px/1 Inter,Arial,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--r-ctl);padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;
+  box-shadow:0 1px 1px rgba(37,42,49,.04);transition:background var(--d-hover) var(--e-out),border-color var(--d-hover) var(--e-out),transform var(--d-micro) var(--e-press)}
+.btn:hover{background:#F4F5F7;border-color:#D9DCE1}
+.btn:active{transform:scale(.98)}
+.btn.p{color:#fff;border-color:#E2472A;background:linear-gradient(180deg,#F26041,var(--accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(190,50,20,.4)}
+.btn.p:hover{background:linear-gradient(180deg,#EE4D2D,var(--accent-hover));border-color:var(--accent-hover)}
+.btn.sm{padding:9px 12px;font-size:13.5px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* ===== superfícies ===== */
+.lab{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin:var(--s6) 0 10px}
+.card,.kpi,.step,.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card)}
+.card{padding:22px 24px}
+
+/* ===== tela inicial ===== */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:stretch}
+.drop{border:1.5px dashed #CDD2D9;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:34px;min-height:380px;
+  transition:border-color var(--d-hover) var(--e-out),background var(--d-hover) var(--e-out)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
 .drop p{margin:0;color:var(--muted)}
 .drop .small{font-size:13px}
-.err{color:#a3240c;font-weight:700;max-width:440px}
+.xls{width:52px;height:60px;border-radius:10px;background:var(--ok-soft);color:var(--ok);font:700 12px Inter,Arial;display:grid;place-items:end center;padding-bottom:9px;border:1px solid #CBE9DA;margin-bottom:4px}
+.drop.loading .xls{animation:pulse 1s var(--e-inout) infinite alternate}
+@keyframes pulse{to{transform:translateY(-4px);opacity:.6}}
+.err{color:var(--danger-ink);font-weight:600;max-width:460px;display:flex;gap:8px;text-align:left;align-items:flex-start}
+.err .ic{margin-top:2px}
 
-/* cálculo rápido */
+/* ===== cálculo rápido ===== */
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-weight:700;margin-bottom:6px}
-input[type=text]{width:100%;font:inherit;font-size:24px;font-weight:800;color:var(--ink);background:#f5f5f5;border:1px solid var(--line);border-radius:6px;padding:9px 14px}
-.res{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin-top:18px;min-height:62px}
-.big{font-size:46px;font-weight:900;color:var(--accent);line-height:1.05;white-space:nowrap}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+input[type=text]{width:100%;font:700 22px/1.2 Inter,Arial,sans-serif;letter-spacing:-.01em;color:var(--ink);background:var(--page);border:1px solid var(--line);border-radius:var(--r-ctl);padding:10px 14px;font-variant-numeric:tabular-nums;
+  transition:border-color var(--d-hover) var(--e-out),box-shadow var(--d-hover) var(--e-out),background var(--d-hover) var(--e-out)}
+input[type=text]:hover{border-color:#D5D9DF}
+input[type=text]:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(238,77,45,.16);background:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:10px 0 0;--p:0%;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),#E3E6EA var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),#E3E6EA var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff;border:1px solid #D5D9DF;box-shadow:0 1px 3px rgba(37,42,49,.25);transition:transform var(--d-micro) var(--e-press)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #D5D9DF;box-shadow:0 1px 3px rgba(37,42,49,.25)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]:disabled{opacity:.4;cursor:not-allowed}
+.res{display:flex;gap:var(--s5);align-items:flex-end;flex-wrap:wrap;margin-top:var(--s4)}
+.cap{font-size:12px;color:var(--muted);font-weight:500}
+.big{font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--accent);line-height:1.1;white-space:nowrap}
 .big.none{color:var(--ink)}
-.res p{margin:0}.muted{color:var(--muted)}
-.msg{background:#f5f5f5;border-radius:6px;padding:14px 16px;margin:18px 0 0}
-.bar{position:relative;height:16px;border-radius:8px;background:#dcdcdc;display:flex;margin:38px 0 34px}
-.bar i{display:block;height:100%}.bar i:first-child{border-radius:8px 0 0 8px}
-.mk{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
-.mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800}
-.mk.dn span{top:calc(100% + 3px)}.mk.up span{bottom:calc(100% + 3px)}
-.pin{position:absolute;bottom:calc(100% + 6px);transform:translateX(-50%);font-weight:800;font-size:13px;white-space:nowrap}
-.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:28px;margin-left:-1px;background:var(--accent)}
-.fillq{position:absolute;left:0;top:0;bottom:0;border-radius:8px;overflow:hidden;display:flex}
-.end{position:absolute;right:0;top:calc(100% + 9px);font-size:12px;font-weight:800}
+.big.pop{animation:pop var(--d-ctx) var(--e-out)}
+@keyframes pop{from{opacity:.35;transform:translateY(5px)}}
+.res p{margin:0 0 5px}
+.msg{background:var(--page);border:1px solid var(--line);border-radius:var(--r-ctl);padding:14px 16px;margin:var(--s4) 0 0}
+.next{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--r-card);padding:12px 16px;margin-top:var(--s4)}
+.next b{font-weight:700;display:block}
+.next span{color:#6B5049;font-size:13px}
+.next .amt{font-size:20px;font-weight:700;color:var(--accent-hover);letter-spacing:-.01em;white-space:nowrap}
+.next.done{border-color:#BFE5D4;background:var(--ok-soft);justify-content:flex-start;color:#0E6E4A;font-weight:600}
+.next.done span{color:#0E6E4A}
+.bar{position:relative;height:10px;border-radius:6px;background:#ECEEF1;display:flex;margin:40px 0 34px}
+.bar i{display:block;height:100%;transition:opacity var(--d-ctx) var(--e-out)}
+.bar i:first-child{border-radius:6px 0 0 6px}
+.bar i.off{opacity:.28}
+.fillq{position:absolute;left:0;top:0;bottom:0;border-radius:6px;overflow:hidden;display:flex;transition:width var(--d-ctx) var(--e-out)}
+.mk{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.mk span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;transition:color var(--d-hover) var(--e-out)}
+.mk.dn span{top:calc(100% + 4px)}.mk.up span{bottom:calc(100% + 4px)}
+.mk.sel span{color:var(--accent-hover)}
+.mk b{font-weight:inherit}.mk .sm{display:none}
+.pin{position:absolute;bottom:calc(100% + 7px);transform:translateX(-50%);font-weight:700;font-size:12.5px;white-space:nowrap;transition:left var(--d-ctx) var(--e-out)}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;margin-left:-1px;background:var(--accent-hover);border-radius:1px}
+.end{position:absolute;right:0;top:calc(100% + 8px);font-size:12px;font-weight:600}
 .tt{width:100%;border-collapse:collapse}
-.tt td{border-top:1px solid var(--line);padding:8px 10px;font-size:14px}
-.tt td:last-child{text-align:right;font-weight:800;white-space:nowrap}
-.tt tr.hit td{background:var(--t1);font-weight:800}
-.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:-1px}
-details.metas{margin-top:16px}
-details.metas summary{cursor:pointer;font-weight:700;padding:4px 0}
+.tt td{border-top:1px solid var(--line);padding:9px 8px;font-size:13.5px}
+.tt td:nth-child(2){color:var(--muted);white-space:nowrap}
+.tt td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.tt tr.hit td{background:var(--accent-soft)}
+.tt tr.hit td:first-child{font-weight:600}
+.st-ok{color:var(--ok)!important;font-weight:600;display:inline-flex;gap:5px;align-items:center}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+details.metas{margin-top:var(--s4)}
+details.metas summary{cursor:pointer;font-weight:600;padding:4px 0}
 .metas .fields{grid-template-columns:repeat(3,1fr);margin-top:8px}
-.metas input{font-size:17px;padding:7px 10px}
-.metas label{font-weight:400;font-size:13px;color:var(--muted)}
-.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.metas input{font-size:16px;padding:8px 10px}
+.metas label{font-weight:400;font-size:12.5px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 
-/* planilha carregada */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;min-width:0}
-.kpi .l{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
-.kpi .n{font-size:28px;font-weight:800;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kpi .n small{font-size:14px;font-weight:400;color:var(--muted)}
+/* ===== indicadores ===== */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.kpi{padding:16px 20px;min-width:0}
+.kpi .l,.step .l{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.kpi .n{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .n small{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
 .kpi .s{color:var(--muted);font-size:13px}
-.kpi select{font:inherit;font-weight:700;max-width:100%;margin-top:4px}
-.panel h2{font-size:17px;font-weight:800;margin:0 0 6px}
-.legend{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:12.5px;color:#555;margin-bottom:20px}
+.kpi select{font:inherit;font-weight:600;max-width:100%;margin-top:4px;border:1px solid var(--line);border-radius:var(--r-sm);padding:4px 6px;background:#fff}
+
+/* ===== nomeação e envio ===== */
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
+.step{padding:16px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.step>div:first-child{flex:1 1 240px;min-width:0}
+.step .n{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.step .s{color:var(--muted);font-size:13px}
+.warn{color:var(--warn-ink);font-weight:600;font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:flex-start}
+.warn.bad{color:var(--danger-ink)}
+.warn .ic{margin-top:2px}
+.ok{color:var(--ok);font-weight:600}
+.dl{display:flex;gap:var(--s2);flex-wrap:wrap;justify-content:flex-end;align-items:center}
+
+/* ===== cenários ===== */
+.panel h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
+.panel .sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:var(--s5)}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.tier{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.th{padding:14px 16px}
-.th .from{font-size:14px}.th .cl{font-size:12px;margin-top:8px}
-.th .cr{font-size:31px;font-weight:900;line-height:1.15}
-.th .cnt{font-size:12.5px;margin-top:2px}
-.k0 .th{background:var(--t1)}.k1 .th{background:var(--t2)}.k2 .th{background:var(--t3);color:#fff}
-.k1{border-color:var(--t2)}.k2{border-color:var(--t3)}
-.badge{float:right;font-size:10.5px;font-weight:800;letter-spacing:.05em;border:1.5px solid currentColor;border-radius:4px;padding:3px 7px;margin-left:8px}
-.lh{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted);padding:8px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fafafa}
-.g{border-bottom:1px solid #efefef}.g:last-child{border-bottom:0}
-.g summary{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;cursor:pointer;list-style:none}
+.tier{overflow:hidden;transition:border-color var(--d-hover) var(--e-out),box-shadow var(--d-ctx) var(--e-out)}
+.tier:hover{border-color:#D5D9DF}
+.stripe{display:block;height:4px}
+.k0 .stripe{background:var(--t1)}.k1 .stripe{background:var(--t2)}.k2 .stripe{background:var(--t3)}
+.th{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:0;padding:0;cursor:pointer;position:relative;transition:background var(--d-hover) var(--e-out)}
+.th:focus-visible{outline-offset:-3px;border-radius:var(--r-card)}
+.thin{display:block;padding:14px 18px 16px}
+.th .from{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.th .from b{color:var(--ink);font-weight:600}
+.radio{width:16px;height:16px;border-radius:50%;border:1.5px solid #C5CAD1;flex:none;background:#fff;transition:border-width var(--d-micro) var(--e-out),border-color var(--d-micro) var(--e-out)}
+.th .cl{display:block;font-size:12px;color:var(--muted);margin-top:10px;font-weight:500}
+.th .cr{display:block;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.th .cnt{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.badge{position:absolute;right:14px;top:18px;font-size:11.5px;font-weight:600;border-radius:var(--r-sm);padding:4px 8px;background:var(--accent-soft);color:#B8371B}
+.chip{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:600;border-radius:var(--r-sm);padding:3px 7px;background:var(--page);color:#4A515B;border:1px solid var(--line)}
+.chip.w{background:var(--warn-soft);border-color:#F3DDB0;color:var(--warn-ink);margin-top:10px}
+.chip.n{background:var(--accent-soft);border-color:var(--accent-line);color:#B8371B}
+.chip .ic{width:13px;height:13px}
+.tier.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(238,77,45,.14),0 8px 22px -12px rgba(238,77,45,.5)}
+.tier.sel .th{background:var(--accent-soft)}
+.tier.sel .radio{border:5px solid var(--accent)}
+.tier.sel .cr{color:var(--accent-hover)}
+.tier.sel .badge{background:#fff}
+/* melhor recompensa: o único bloco preenchido da tela */
+.k2 .th,.k2.sel .th{background:linear-gradient(180deg,#EE4D2D,#D94325);color:#fff}
+.k2 .th .from,.k2 .th .from b,.k2 .th .cl,.k2 .th .cnt,.k2.sel .cr{color:#fff}
+.k2 .th .cl,.k2 .th .cnt,.k2 .th .from{font-weight:500}
+.k2 .badge,.k2.sel .badge{background:rgba(255,255,255,.2);color:#fff}
+.k2 .radio{border-color:rgba(255,255,255,.8);background:transparent}
+.k2.sel .radio{border:5px solid #fff;background:var(--accent)}
+.lh{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding:8px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--sunken)}
+.g{border-bottom:1px solid #F0F1F3}.g:last-child{border-bottom:0}
+.g summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px 10px 18px;cursor:pointer;list-style:none;transition:background var(--d-hover) var(--e-out)}
 .g summary::-webkit-details-marker{display:none}
-.g summary:hover{background:#f7f7f7}
-.g .n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g summary:hover{background:var(--sunken)}
+.g summary:focus-visible{outline-offset:-2px}
+.g .n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .g[open] .n{white-space:normal}
 .g small{display:block;color:var(--muted);font-size:12px}
-.g .q{font-weight:800;white-space:nowrap}
-.g.new{background:var(--soft)}.g.new summary:hover{background:#fbe6dd}
-.g.new .q::before{content:"+ ";color:var(--accent)}
-.v{display:flex;justify-content:space-between;gap:12px;padding:4px 16px 4px 30px;font-size:13px;color:#555}
-.v:last-child{padding-bottom:10px}
-.v span:last-child{white-space:nowrap;font-weight:700}
-.quickwrap{margin-top:16px}
-.quickwrap>summary{cursor:pointer;font-weight:800;padding:6px 0}
-footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:900px){.two,.kpis,.tiers,.fields{grid-template-columns:1fr}.file{text-align:left}.acts{justify-content:flex-start}}
+.g .q{font-weight:600;white-space:nowrap}
+.g .chev{color:#A3A9B2;transition:transform var(--d-expand) var(--e-out)}
+.g[open] .chev{transform:rotate(90deg)}
+.g.new summary{box-shadow:inset 3px 0 0 var(--t2)}
+.g.new .q::before{content:"+ ";color:var(--ok)}
+.vs{padding:2px 0 10px;animation:reveal var(--d-expand) var(--e-out)}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}}
+.v{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 42px 5px 30px;font-size:13px;color:#4A515B}
+.v>span:first-child{min-width:0}
+.v .chips{display:inline-flex;gap:4px;margin-left:6px;vertical-align:1px;flex-wrap:wrap}
+.v>span:last-child{white-space:nowrap;font-weight:600}
+.tagn{color:#B8371B;font-weight:600}
+.cmp{margin-top:var(--s4);border:1px solid var(--line);border-radius:var(--r-card);padding:14px 18px;display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:18px;align-items:center;background:var(--sunken)}
+.cmp .t{font-weight:600}.cmp .t small{display:block;color:var(--muted);font-weight:400}
+.cmp .m b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.cmp .m span{color:var(--muted);font-size:12.5px}
+.cmp .m b.up{color:var(--ok)}
+.cmp.sw-anim .m b{animation:pop var(--d-ctx) var(--e-out)}
+.quickwrap{margin-top:var(--s4)}
+.quickwrap>summary{cursor:pointer;font-weight:600;padding:6px 0}
+
+/* ===== avisos flutuantes ===== */
+#toasts{position:fixed;left:12px;right:12px;bottom:22px;display:flex;flex-direction:column;gap:8px;align-items:center;z-index:30;pointer-events:none}
+.toast{display:flex;gap:9px;align-items:center;padding:11px 16px;border-radius:12px;font-weight:600;font-size:13.5px;max-width:min(520px,100%);background:rgba(255,255,255,.9);animation:toastin var(--d-ctx) var(--e-out)}
+.toast .ic{color:var(--ok)}
+.toast.err .ic{color:var(--danger)}
+.toast.out{opacity:0;transform:translateY(6px);transition:opacity var(--d-expand) var(--e-inout),transform var(--d-expand) var(--e-inout)}
+@keyframes toastin{from{opacity:0;transform:translateY(10px) scale(.98)}}
+
+footer{margin-top:var(--s5);color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1100px){.crumb{max-width:100%}.top{padding-top:56px}.cmp{grid-template-columns:repeat(3,1fr)}.cmp .t{grid-column:1/-1}}
+@media (max-width:900px){
+  main{padding:16px 14px 110px}
+  .top{padding-top:0}
+  .two,.kpis,.tiers,.steps,.fields{grid-template-columns:1fr}
+  .metas .fields{grid-template-columns:repeat(3,1fr)}
+  .toolbar{top:auto;bottom:12px;left:12px;right:12px;justify-content:space-between;overflow-x:auto}
+  .toolbar{left:8px;right:8px;gap:2px}
+  .gb{padding:11px 4px;flex:1;justify-content:center;font-size:13px;gap:5px}
+  .mk .lg{display:none}.mk .sm{display:inline}
+  #tbar .end{display:none}
+  .gb .lg{display:none}.gb .sm{display:inline}
+  #toasts{bottom:84px}
+  .drop{min-height:260px}
+  .cmp{grid-template-columns:1fr 1fr}
+  .legend{font-size:12px}
+  .mk span{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main>
-  <div class="top">
-    <div>
-      <h1>Calculadora Abastece &amp; Ganha · Dezembro de 2026</h1>
-      <p class="lead" id="lead"></p>
+  <header class="top">
+    <div class="brand">
+      <div class="mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></div>
+      <h1>Abastece &amp; Ganha</h1>
     </div>
-    <div id="actions" hidden>
-      <div class="file"><span id="fname"></span> · <button class="link" id="swap">trocar planilha</button></div>
-      <div class="acts">
-        <button class="btn" id="copy">Copiar explicação</button>
-        <button class="btn" id="pdf">Baixar PDF</button>
-        <button class="btn p" id="xls">Baixar Excel</button>
-      </div>
-    </div>
+    <div class="crumb" id="crumb"></div>
+  </header>
+
+  <div class="toolbar glass" id="actions" role="toolbar" aria-label="Copiar e exportar" hidden>
+    <button class="gb" id="copy"></button>
+    <button class="gb" id="copyCen"></button>
+    <button class="gb" id="pdf"></button>
+    <button class="gb pri" id="xls"></button>
   </div>
 
   <input type="file" id="file" accept=".xlsx" hidden>
+  <input type="file" id="fileNom" accept=".xlsx" hidden>
+  <input type="file" id="fileEnv" accept=".xlsx" hidden>
 
   <div class="two" id="home">
     <div class="drop" id="drop">
-      <h2>Suba a planilha do DataSuite</h2>
+      <div class="xls" aria-hidden="true">XLSX</div>
+      <h2 id="dropTitle">Suba a planilha do DataSuite</h2>
       <p>Relatório Abastecimento RM em .xlsx.<br>Arraste o arquivo para cá ou escolha no computador.</p>
-      <button class="btn p" id="pick">Escolher planilha</button>
+      <button class="btn p" id="pick"></button>
       <p class="small">O arquivo é lido só neste navegador e não é enviado a nenhum servidor.</p>
       <p class="err" id="err" role="alert" hidden></p>
     </div>
@@ -136,8 +301,10 @@ footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-co
   </div>
 
   <div id="loaded" hidden>
-    <div class="lab">SELLER E NECESSIDADE</div>
+    <div class="lab" style="margin-top:0">SELLER E NECESSIDADE</div>
     <div class="kpis" id="kpis"></div>
+    <div class="lab">NOMEAÇÃO E ENVIO</div>
+    <div class="steps" id="steps"></div>
     <div class="lab">CENÁRIOS DE ENVIO</div>
     <div class="card panel" id="panel"></div>
     <details class="quickwrap" id="quickwrap"><summary>Cálculo rápido, sem planilha</summary><div id="quickslot2"></div></details>
@@ -149,6 +316,7 @@ footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-co
       <div><label for="need">Necessidade total (un.)</label><input id="need" type="text" inputmode="numeric" autocomplete="off" value="8.129"></div>
       <div><label for="sent">Unidades que o seller vai enviar</label><input id="sent" type="text" inputmode="numeric" autocomplete="off" value="5.000"></div>
     </div>
+    <input type="range" id="slider" min="0" max="100" step="1" value="0" aria-label="Unidades que o seller vai enviar, de zero até a necessidade total">
     <div id="qres" aria-live="polite"></div>
     <details class="metas">
       <summary>Metas por faixa (padrão 50 / 60 / 70%)</summary>
@@ -163,11 +331,17 @@ footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-co
 
   <footer><span>Criado por Gabriella Bejo</span><span>Conta o que for recebido no CD em dezembro. Cada modelo conta até a quantidade solicitada.</span></footer>
 </main>
+<div id="toasts"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="motor.js" defer></script>
 <script>
+/* =====================================================================
+   LÓGICA COMERCIAL — não alterar em mudanças de visual
+   ===================================================================== */
 // [mínimo, máximo, crédito Faixa 1, Faixa 2, Faixa 3]
 const BANDS=[[200,299,200,350,600],[300,399,300,500,900],[400,499,350,600,1100],[500,649,450,800,1400],
 [650,799,550,950,1700],[800,999,700,1200,2100],[1000,1299,850,1400,2500],[1300,1699,1200,2000,3500],
@@ -189,6 +363,7 @@ const bandLabel=b=>b[1]===Infinity?nf(b[0])+' un. ou mais':'entre '+nf(b[0])+' e
 const minsOf=(need,metas)=>metas.map(m=>Math.floor(need*m/100+1e-9)+1);
 
 let METAS=[50,60,70];
+let NOM=null,ENV=null; // planilhas de nomeação e de envio do seller atual
 let DATA=null;   // {file, shops:[{id,name,rows}], cur}
 let VIEW=null;   // cenário calculado do seller atual
 
@@ -197,29 +372,6 @@ function readMetas(){
   if(v.some(x=>isNaN(x)||x<=0||x>=100)||!(v[0]<v[1]&&v[1]<v[2]))return null;
   return v;
 }
-
-/* ---------- cálculo rápido ---------- */
-function quick(){
-  const need=toInt($('need').value),sent=toInt($('sent').value),metas=readMetas(),out=$('qres');
-  if(!metas){out.innerHTML='<p class="msg">As metas precisam ser crescentes e menores que 100%: Faixa 1 menor que Faixa 2, menor que Faixa 3.</p>';return}
-  if(isNaN(need)){out.innerHTML='<p class="msg">Informe a necessidade total do seller.</p>';return}
-  const band=bandOf(need);
-  if(!band){out.innerHTML='<p class="msg">O programa começa em 200 unidades de necessidade. Abaixo disso não há crédito.</p>';return}
-  const s=isNaN(sent)?0:sent,mins=minsOf(need,metas),share=s/need*100;
-  let tier=0;mins.forEach((u,i)=>{if(s>=u)tier=i+1});
-  const credit=tier?band[1+tier]:0;
-  const next=tier<3?`Faltam ${nf(mins[tier]-s)} un. para a Faixa ${tier+1} (${brl(band[2+tier])}).`:'Faixa máxima atingida.';
-  const cl=Math.max(0,Math.min(100,share));
-  const seg=[Math.min(cl,metas[0]),Math.max(0,Math.min(cl,metas[1])-metas[0]),Math.max(0,Math.min(cl,metas[2])-metas[1]),Math.max(0,cl-metas[2])];
-  out.innerHTML=`<div class="res"><div class="big ${tier?'':'none'}">${brl(credit)}</div>
-  <div><p>${tier?`Atinge a <b>Faixa ${tier}</b>`:'<b>Não atinge nenhuma faixa</b>'} com ${pct(share)} da necessidade.</p><p class="muted">${next}</p></div></div>
-  <div class="bar"><div class="fillq" style="width:${cl}%"><i style="flex:${seg[0]};background:var(--t1)"></i><i style="flex:${seg[1]};background:var(--t2)"></i><i style="flex:${seg[2]+seg[3]};background:var(--t3)"></i></div>
-  <div class="pin" style="left:${Math.max(4,Math.min(96,share))}%">${pct(share)}</div>
-  ${metas.map((m,i)=>`<div class="mk dn" style="left:${m}%"><span>F${i+1}</span></div>`).join('')}</div>
-  <table class="tt">${mins.map((u,i)=>`<tr class="${tier===i+1?'hit':''}"><td><span class="sw" style="background:var(--t${i+1})"></span>Faixa ${i+1} · a partir de ${nf(u)} un. (acima de ${pctS(metas[i])})</td><td>${brl(band[2+i])}</td></tr>`).join('')}</table>
-  <p class="hint">Necessidade ${bandLabel(band)}.</p>`;
-}
-function fmtThousands(e){const n=toInt(e.target.value);e.target.value=isNaN(n)?'':nf(n)}
 
 /* ---------- leitura da planilha ---------- */
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -233,7 +385,7 @@ const cellVal=v=>{
   return v;
 };
 const COLS={shopId:['shop id'],shop:['shop name'],itemId:['item id'],item:['item name'],modelId:['model id'],model:['model name'],
-  sku:['id sku do vendedor'],curva:['curva'],urg:['urgencia'],req:['qtd a solicitar']};
+  sku:['id sku do vendedor'],shopSku:['shop sku id'],tipo:['tipo de abastecimento'],nomeado:['nomeado?'],curva:['curva'],urg:['urgencia'],req:['qtd a solicitar']};
 const REQUIRED=['shop','item','req'];
 
 async function parseFile(buf){
@@ -255,7 +407,8 @@ async function parseFile(buf){
     if(!item||!(req>0))continue;                       // pula totais e linhas sem quantidade
     const id=get(r,'shopId')||get(r,'shop'),name=get(r,'shop').replace(/[ㅤ​]/g,'').trim()||id;
     if(!shops.has(id))shops.set(id,{id,name,rows:[]});
-    shops.get(id).rows.push({itemId:get(r,'itemId')||item,item,modelId:get(r,'modelId'),model:get(r,'model'),sku:get(r,'sku'),curva:get(r,'curva'),urg:get(r,'urg'),req});
+    shops.get(id).rows.push({itemId:get(r,'itemId')||item,item,modelId:get(r,'modelId'),model:get(r,'model'),sku:get(r,'sku'),curva:get(r,'curva'),urg:get(r,'urg'),req,shopSku:get(r,'shopSku'),
+      nomeado:ix.nomeado<0||norm(get(r,'nomeado'))==='sim',novo:norm(get(r,'tipo'))==='item novo'&&norm(get(r,'nomeado'))==='nao'});
   }
   if(!shops.size)throw new Error('A planilha não tem itens com quantidade a solicitar.');
   return [...shops.values()];
@@ -265,72 +418,27 @@ async function parseFile(buf){
 const URG={alta:0,media:1,baixa:2},CUR={a:0,b:1,c:2};
 function build(shop,metas){
   const rows=shop.rows,need=rows.reduce((a,r)=>a+r.req,0),band=bandOf(need);
-  const ord=rows.map((r,i)=>i).sort((a,b)=>((URG[norm(rows[a].urg)]??3)-(URG[norm(rows[b].urg)]??3))||((CUR[norm(rows[a].curva)]??3)-(CUR[norm(rows[b].curva)]??3))||(rows[b].req-rows[a].req));
+  // pode ser enviado agora: está na planilha de envio (se já subiram) ou consta como nomeado no DataSuite
+  const av=rows.map(r=>ENV&&ENV.skus?ENV.skus.has(r.shopSku):r.nomeado);
+  const ord=rows.map((r,i)=>i).sort((a,b)=>((av[a]?0:1)-(av[b]?0:1))||((URG[norm(rows[a].urg)]??3)-(URG[norm(rows[b].urg)]??3))||((CUR[norm(rows[a].curva)]??3)-(CUR[norm(rows[b].curva)]??3))||(rows[b].req-rows[a].req));
   const mins=minsOf(need,metas);
   const alloc=t=>{const q=rows.map(()=>0);let left=Math.min(t,need);for(const i of ord){if(left<=0)break;const x=Math.min(rows[i].req,left);q[i]=x;left-=x}return q};
   const al=mins.map(alloc);
-  const groups=al.map(q=>{const m=new Map();for(const i of ord){if(!q[i])continue;const r=rows[i];if(!m.has(r.itemId))m.set(r.itemId,{id:r.itemId,name:r.item,q:0,models:[]});const g=m.get(r.itemId);g.q+=q[i];g.models.push({model:r.model||'Modelo único',q:q[i]})}return [...m.values()]});
-  return {shop,rows,ord,need,band,mins,al,groups,metas};
+  const groups=al.map(q=>{const m=new Map();for(const i of ord){if(!q[i])continue;const r=rows[i];if(!m.has(r.itemId))m.set(r.itemId,{id:r.itemId,name:r.item,q:0,models:[]});const g=m.get(r.itemId);g.q+=q[i];g.models.push({model:r.model||'Modelo único',q:q[i],pend:!av[i],curva:r.curva,urg:r.urg});if(!av[i])g.pend=true}return [...m.values()]});
+  const dispTotal=rows.reduce((a,r,i)=>a+(av[i]?r.req:0),0),envSum=al.map(q=>q.reduce((a,x,i)=>a+(av[i]?x:0),0));
+  return {shop,rows,ord,need,band,mins,al,groups,metas,av,dispTotal,envSum};
 }
-
-function renderLoaded(){
-  const metas=readMetas()||METAS;METAS=metas;
-  const shop=DATA.shops[DATA.cur];VIEW=build(shop,metas);
-  const {need,band,mins,al,groups,rows}=VIEW;
-  const picker=DATA.shops.length>1?`<select id="shopsel" aria-label="Seller">${DATA.shops.map((s,i)=>`<option value="${i}" ${i===DATA.cur?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:'';
-  $('kpis').innerHTML=`<div class="kpi"><div class="l">SELLER</div><div class="n" title="${esc(shop.name)}">${esc(shop.name)}</div><div class="s">${picker||('Shop ID '+esc(shop.id))}</div></div>
-  <div class="kpi"><div class="l">NECESSIDADE DO MÊS</div><div class="n">${nf(need)} <small>un.</small></div><div class="s">${rows.length} ${rows.length>1?'modelos':'modelo'} para abastecer</div></div>
-  <div class="kpi"><div class="l">CRÉDITO MÁXIMO DA FAIXA</div><div class="n">${band?brl(band[4]):'Sem crédito'}</div><div class="s">${band?'Necessidade '+bandLabel(band):'O programa começa em 200 un. de necessidade'}</div></div>`;
-  if(DATA.shops.length>1)$('shopsel').onchange=e=>{DATA.cur=+e.target.value;renderLoaded()};
-  ['copy','pdf','xls'].forEach(id=>$(id).disabled=!band);
-  if(!band){$('panel').innerHTML=`<p class="msg" style="margin:0">A necessidade deste seller é de ${nf(need)} un. O programa começa em 200 unidades; abaixo disso não há crédito.</p>`;return}
-  const tier=k=>{const nv=al[k].filter(x=>x).length,prev=k?new Map(groups[k-1].map(g=>[g.id,g.q])):null;
-    return `<div class="tier k${k}"><div class="th">${k===2?'<span class="badge">MELHOR RECOMPENSA</span>':''}<div class="from">Faixa ${k+1} · a partir de <b>${nf(mins[k])} un.</b></div><div class="cl">Crédito de Ads</div><div class="cr">${brl(band[2+k])}</div><div class="cnt">${groups[k].length} ${groups[k].length>1?'produtos':'produto'}, ${nv} ${nv>1?'modelos':'modelo'} · acima de ${pctS(metas[k])} da necessidade</div></div>
-    <div class="lh"><span>PRODUTO</span><span>ENVIAR (UN.)</span></div>`+groups[k].map(g=>`<details class="g ${prev&&(prev.get(g.id)||0)<g.q?'new':''}"><summary><span class="n">${esc(g.name)}<small>${g.models.length} ${g.models.length>1?'modelos':'modelo'}</small></span><span class="q">${nf(g.q)}</span></summary>${g.models.map(v=>`<div class="v"><span>${esc(v.model)}</span><span>${nf(v.q)}</span></div>`).join('')}</details>`).join('')+'</div>'};
-  $('panel').innerHTML=`<h2>Quanto mais o seller abastece, mais ele ganha</h2>
-  <div class="bar"><i style="width:${metas[0]}%;background:var(--t1)"></i><i style="width:${metas[1]-metas[0]}%;background:var(--t2)"></i><i style="width:${metas[2]-metas[1]}%;background:var(--t3)"></i>
-  ${[0,1,2].map(k=>`<div class="mk ${k===1?'dn':'up'}" style="left:${metas[k]}%"><span>${brl(band[2+k])} · ${nf(mins[k])} un.</span></div>`).join('')}<span class="end">Necessidade · ${nf(need)}</span></div>
-  <div class="legend"><span><span class="sw" style="background:var(--t1)"></span>Faixa 1 · ${nf(mins[0])} un.</span><span><span class="sw" style="background:var(--t2)"></span>Faixa 2 · mais ${nf(mins[1]-mins[0])} un.</span><span><span class="sw" style="background:var(--t3)"></span>Faixa 3 · mais ${nf(mins[2]-mins[1])} un.</span><span><span class="sw" style="background:#dcdcdc"></span>Restante da necessidade · ${nf(Math.max(0,need-mins[2]))} un.</span><span><span class="sw" style="background:var(--soft);border:1px solid var(--t2)"></span>Linha rosada: entra ou aumenta em relação à faixa anterior</span></div>
-  <div class="tiers">${[0,1,2].map(tier).join('')}</div>
-  <p class="hint">Sugestão de envio: primeiro os modelos de urgência alta e curva A. Outra combinação vale do mesmo jeito se o total for atingido. Clique em um produto para ver os modelos.</p>`;
-}
-
-function setState(loaded){
-  $('home').hidden=loaded;$('loaded').hidden=!loaded;$('actions').hidden=!loaded;
-  (loaded?$('quickslot2'):$('quickslot')).appendChild($('quick'));
-  $('lead').textContent=loaded?'Cenários de envio ao Full para o seller ganhar crédito de Ads em cada faixa. Cada modelo conta até a quantidade solicitada.'
-    :'Veja quanto o seller ganha em crédito de Ads conforme o que envia ao Full. Suba a planilha do DataSuite para montar os cenários por item ou faça um cálculo rápido com dois números.';
-}
-async function loadBuffer(buf,name){
-  const err=$('err');err.hidden=true;
-  try{
-    const shops=await parseFile(buf);
-    DATA={file:name,shops,cur:0};$('fname').textContent=name;
-    setState(true);renderLoaded();
-    $('need').value=nf(VIEW.need);$('sent').value='';quick();
-  }catch(e){setState(false);err.textContent=e.message;err.hidden=false}
-}
-window.__load=loadBuffer;
-function onFile(f){if(!f)return;if(!/\.xlsx$/i.test(f.name)){$('err').textContent='Escolha um arquivo .xlsx (o relatório baixado do DataSuite).';$('err').hidden=false;return}f.arrayBuffer().then(b=>loadBuffer(b,f.name))}
 
 /* ---------- saídas ---------- */
 const safe=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'seller';
 const fileBase=()=>'Abastece_Ganha_'+safe(VIEW.shop.name)+'_dez26';
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function flash(btn,txt){const o=btn.textContent;btn.textContent=txt;setTimeout(()=>btn.textContent=o,2200)}
-
 function explainText(){
   const {shop,need,band,mins,groups,al}=VIEW;
   return `Abastece & Ganha · ${MES}\nLoja: ${shop.name}\n\nSua necessidade de reposição no Full neste mês é de ${nf(need)} un. Conforme o total recebido no CD em dezembro, você ganha crédito de Ads:\n`+
   [0,1,2].map(k=>`• Faixa ${k+1}: a partir de ${nf(mins[k])} un. recebidas = ${brl(band[2+k])} (${groups[k].length} produtos, ${al[k].filter(x=>x).length} modelos na sugestão)`).join('\n')+
   `\n\nCada modelo conta até a quantidade solicitada; o que passar disso não soma para o crédito. A lista com a sugestão de itens e quantidades para cada faixa segue em anexo. Outra combinação de modelos vale do mesmo jeito, desde que o total da faixa seja atingido.`;
 }
-async function copyText(){
-  const t=explainText();
-  try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
-  flash($('copy'),'Explicação copiada');
-}
-
 async function makeExcel(){
   const {shop,rows,ord,need,band,mins,al}=VIEW,FILL=['FFFBE3DA','FFF3A48E','FFCF4023'];
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Cenários');
@@ -370,7 +478,7 @@ async function makeExcel(){
 const latin=s=>String(s??'').replace(/[–—]/g,'-').replace(/[^\x20-\x7E -ÿ]/g,'').trim();
 function makePdf(){
   const {shop,rows,ord,need,band,mins,al}=VIEW,doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),L=42,W=595.28-2*L;
-  const RGB=[[251,227,218],[243,164,142],[207,64,35]];
+  const RGB=[[255,227,216],[255,185,163],[238,77,45]];
   doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(34);doc.text(latin(`Abastece & Ganha · ${MES}`),L,56);
   doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('Plano de envio ao Full para '+latin(shop.name),L,74);
   doc.setFillColor(...RGB[2]);doc.rect(L,84,W,2.5,'F');
@@ -389,30 +497,213 @@ function makePdf(){
     body:ord.map(i=>{const r=rows[i];return [cut(latin(r.item),58)+(r.model?'\n'+cut(latin(r.model),58):''),nf(r.req),...al.map(q=>q[i]?nf(q[i]):'-')]})
       .concat([['Total',nf(need),...mins.map(nf)]]),
     styles:{font:'helvetica',fontSize:8.5,cellPadding:{top:4,bottom:4,left:5,right:5},textColor:34,lineColor:[232,232,232],lineWidth:{bottom:.6}},
-    headStyles:{fillColor:[34,34,34],textColor:255,fontStyle:'bold'},theme:'plain',
+    headStyles:{fillColor:[37,42,49],textColor:255,fontStyle:'bold'},theme:'plain',rowPageBreak:'avoid',
     columnStyles:{0:{cellWidth:'auto'},1:{halign:'right',cellWidth:58},2:{halign:'right',cellWidth:52,fontStyle:'bold'},3:{halign:'right',cellWidth:52,fontStyle:'bold'},4:{halign:'right',cellWidth:52,fontStyle:'bold'}},
     didParseCell:d=>{if(d.section==='head'&&d.column.index>0)d.cell.styles.halign='right';if(d.section==='body'&&d.column.index>1&&d.cell.raw==='-'){d.cell.styles.textColor=190;d.cell.styles.fontStyle='normal'}
       if(d.section==='body'&&d.row.index===ord.length)d.cell.styles.fontStyle='bold'}});
   const n=doc.getNumberOfPages(),today=new Date().toLocaleDateString('pt-BR');
   for(let p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120);
-    doc.text(`Calculadora Abastece & Ganha · gerado em ${today}`,L,812);doc.text(`Página ${p} de ${n}`,L+W,812,{align:'right'})}
+    doc.text(`Abastece & Ganha · gerado em ${today}`,L,812);doc.text(`Página ${p} de ${n}`,L+W,812,{align:'right'})}
   return doc.output('blob');
 }
 
+/* =====================================================================
+   INTERFACE — só apresentação; os números vêm das funções acima
+   ===================================================================== */
+const PATH={copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  down:'<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',up:'<path d="M12 16V5m0 0-4 4m4-4 4 4M5 20h14"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',alert:'<path d="M12 8v5m0 3.5h.01M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>'};
+const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+PATH[n]+'</svg>';
+let SEL=2,LASTCRED=null;
+
+function toast(msg,kind){
+  const t=document.createElement('div');t.className='toast glass'+(kind==='err'?' err':'');t.setAttribute('role',kind==='err'?'alert':'status');
+  t.innerHTML=ic(kind==='err'?'alert':'check')+'<span>'+esc(msg)+'</span>';$('toasts').appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),260)},kind==='err'?6500:2600);
+}
+async function busy(btn,fn){
+  if(btn.getAttribute('aria-busy')==='true')return;btn.setAttribute('aria-busy','true');
+  try{await new Promise(r=>setTimeout(r,40));await fn()}finally{btn.removeAttribute('aria-busy')}
+}
+async function copiar(texto,ok){
+  try{await navigator.clipboard.writeText(texto)}catch(e){const ta=document.createElement('textarea');ta.value=texto;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  toast(ok);
+}
+
+/* ---------- cálculo rápido ---------- */
+function quick(){
+  const need=toInt($('need').value),sent=toInt($('sent').value),metas=readMetas(),out=$('qres'),sl=$('slider');
+  const parar=h=>{out.innerHTML='<p class="msg">'+h+'</p>';sl.disabled=true;LASTCRED=null};
+  if(!metas)return parar('As metas precisam ser crescentes e menores que 100%: Faixa 1 menor que Faixa 2, menor que Faixa 3.');
+  if(isNaN(need))return parar('Informe a necessidade total do seller.');
+  const band=bandOf(need);
+  if(!band)return parar('O programa começa em 200 unidades de necessidade. Abaixo disso não há crédito.');
+  const s=isNaN(sent)?0:sent,mins=minsOf(need,metas),share=s/need*100;
+  let tier=0;mins.forEach((u,i)=>{if(s>=u)tier=i+1});
+  const credit=tier?band[1+tier]:0;
+  sl.disabled=false;sl.max=need;sl.value=Math.min(s,need);sl.style.setProperty('--p',Math.min(100,share)+'%');
+  const cl=Math.max(0,Math.min(100,share));
+  const seg=[Math.min(cl,metas[0]),Math.max(0,Math.min(cl,metas[1])-metas[0]),Math.max(0,cl-metas[1])];
+  const prox=tier<3?`<div class="next"><div><b>Próxima recompensa: Faixa ${tier+1}</b><span>Faltam ${nf(mins[tier]-s)} un. para chegar a ${brl(band[2+tier])}</span></div><div class="amt">+ ${brl(band[2+tier]-credit)}</div></div>`
+    :`<div class="next done">${ic('check')}<span>Faixa máxima atingida. É a melhor recompensa desta necessidade.</span></div>`;
+  out.innerHTML=`<div class="res"><div><div class="cap">Crédito de Ads estimado</div><div class="big ${tier?'':'none'} ${LASTCRED!==null&&LASTCRED!==credit?'pop':''}">${brl(credit)}</div></div>
+  <div><p>${tier?`Atinge a <b>Faixa ${tier}</b>`:'<b>Não atinge nenhuma faixa</b>'} com ${pct(share)} da necessidade.</p></div></div>${prox}
+  <div class="bar"><div class="fillq" style="width:${cl}%"><i style="flex:${seg[0]};background:var(--t1)"></i><i style="flex:${seg[1]};background:var(--t2)"></i><i style="flex:${seg[2]};background:var(--t3)"></i></div>
+  <div class="pin" style="left:${Math.max(4,Math.min(96,share))}%">${pct(share)}</div>
+  ${metas.map((m,i)=>`<div class="mk dn" style="left:${m}%"><span>F${i+1}</span></div>`).join('')}</div>
+  <table class="tt">${mins.map((u,i)=>`<tr class="${tier===i+1?'hit':''}"><td><span class="sw" style="background:var(--t${i+1})"></span>Faixa ${i+1} · a partir de ${nf(u)} un. (acima de ${pctS(metas[i])})</td><td>${s>=u?`<span class="st-ok">${ic('check')}Atingida</span>`:`Faltam ${nf(u-s)} un.`}</td><td>${brl(band[2+i])}</td></tr>`).join('')}</table>
+  <p class="hint">Necessidade ${bandLabel(band)}.</p>`;
+  LASTCRED=credit;
+}
+function fmtThousands(e){const n=toInt(e.target.value);e.target.value=isNaN(n)?'':nf(n)}
+
+/* ---------- planilha carregada ---------- */
+function renderLoaded(){
+  const metas=readMetas()||METAS;METAS=metas;
+  const shop=DATA.shops[DATA.cur];VIEW=build(shop,metas);
+  const {need,band,mins,al,groups,rows,envSum}=VIEW;
+  const picker=DATA.shops.length>1?`<select id="shopsel" aria-label="Seller">${DATA.shops.map((s,i)=>`<option value="${i}" ${i===DATA.cur?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:'';
+  $('kpis').innerHTML=`<div class="kpi"><div class="l">SELLER</div><div class="n" title="${esc(shop.name)}">${esc(shop.name)}</div><div class="s">${picker||('Shop ID '+esc(shop.id))}</div></div>
+  <div class="kpi"><div class="l">NECESSIDADE DO MÊS</div><div class="n">${nf(need)} <small>un.</small></div><div class="s">${rows.length} ${rows.length>1?'modelos':'modelo'} para abastecer</div></div>
+  <div class="kpi"><div class="l">CRÉDITO MÁXIMO DA FAIXA</div><div class="n">${band?brl(band[4]):'Sem crédito'}</div><div class="s">${band?'Necessidade '+bandLabel(band):'O programa começa em 200 un. de necessidade'}</div></div>`;
+  if(DATA.shops.length>1)$('shopsel').onchange=e=>{DATA.cur=+e.target.value;NOM=ENV=null;renderLoaded()};
+  $('crumb').innerHTML=`<b>${MES}</b><i></i><span>${esc(shop.name)}</span><i></i><span class="fn" title="${esc(DATA.file)}">${esc(DATA.file)}</span>${DATA.size?'<span>('+kb(DATA.size)+')</span>':''}<i></i><button class="link" id="swap">trocar planilha</button>`;
+  $('swap').onclick=()=>$('file').click();
+  ['copy','copyCen','pdf','xls'].forEach(id=>$(id).disabled=!band);
+  renderSteps();
+  if(!band){$('panel').innerHTML=`<p class="msg" style="margin:0">A necessidade deste seller é de ${nf(need)} un. O programa começa em 200 unidades; abaixo disso não há crédito.</p>`;return}
+  const tier=k=>{const nv=al[k].filter(x=>x).length,prev=k?new Map(groups[k-1].map(g=>[g.id,g.q])):null,falta=mins[k]-envSum[k];
+    return `<div class="tier k${k}"><button class="th" data-k="${k}" aria-pressed="false"><span class="stripe"></span><span class="thin">
+      <span class="from"><span class="radio"></span><span>Faixa ${k+1} · a partir de <b>${nf(mins[k])} un.</b></span></span>${k===2?'<span class="badge">Melhor recompensa</span>':''}
+      <span class="cl">Crédito de Ads</span><span class="cr">${brl(band[2+k])}</span>
+      <span class="cnt">${groups[k].length} ${groups[k].length>1?'produtos':'produto'} · ${nv} ${nv>1?'modelos':'modelo'} · acima de ${pctS(metas[k])} da necessidade</span>
+      ${falta>0?`<span class="chip w">${ic('alert')}Depende de nomeação: faltam ${nf(falta)} un.</span>`:''}</span></button>
+    <div class="lh"><span>PRODUTO</span><span>ENVIAR (UN.)</span></div>`+groups[k].map(g=>`<details class="g ${prev&&(prev.get(g.id)||0)<g.q?'new':''}"><summary><span class="n">${esc(g.name)}<small>${g.models.length} ${g.models.length>1?'modelos':'modelo'}${g.pend?' · <span class="tagn">inclui modelo a nomear</span>':''}</small></span><span class="q">${nf(g.q)}</span><span class="chev">${ic('chev')}</span></summary><div class="vs">${g.models.map(v=>`<div class="v"><span>${esc(v.model)}<span class="chips">${v.curva?`<span class="chip">Curva ${esc(v.curva)}</span>`:''}${v.urg?`<span class="chip">Urgência ${esc(String(v.urg).toLowerCase())}</span>`:''}${v.pend?'<span class="chip n">A nomear</span>':''}</span></span><span>${nf(v.q)}</span></div>`).join('')}</div></details>`).join('')+'</div>'};
+  $('panel').innerHTML=`<h2>Quanto mais o seller abastece, mais ele ganha</h2><p class="sub">Escolha uma faixa para ver o que muda. A lista de cada faixa é uma sugestão: primeiro os modelos já nomeados, depois urgência alta e curva A.</p>
+  <div class="bar" id="tbar"><i style="width:${metas[0]}%;background:var(--t1)"></i><i style="width:${metas[1]-metas[0]}%;background:var(--t2)"></i><i style="width:${metas[2]-metas[1]}%;background:var(--t3)"></i>
+  ${[0,1,2].map(k=>`<div class="mk ${k===1?'dn':'up'}" style="left:${metas[k]}%"><span><b class="lg">${brl(band[2+k])} · ${nf(mins[k])} un.</b><b class="sm">F${k+1}</b></span></div>`).join('')}<span class="end">Necessidade · ${nf(need)}</span></div>
+  <div class="legend"><span><span class="sw" style="background:var(--t1)"></span>Faixa 1 · ${nf(mins[0])} un.</span><span><span class="sw" style="background:var(--t2)"></span>Faixa 2 · mais ${nf(mins[1]-mins[0])} un.</span><span><span class="sw" style="background:var(--t3)"></span>Faixa 3 · mais ${nf(mins[2]-mins[1])} un.</span><span><span class="sw" style="background:#ECEEF1"></span>Restante da necessidade · ${nf(Math.max(0,need-mins[2]))} un.</span><span><span class="sw" style="background:var(--t2);width:3px;border-radius:1px"></span>Barra lateral e "+": entra ou aumenta em relação à faixa anterior</span></div>
+  <div class="tiers">${[0,1,2].map(tier).join('')}</div><div class="cmp" id="cmp" aria-live="polite"></div>`;
+  paintSel(false);
+}
+function paintSel(anim){
+  if(!VIEW||!VIEW.band)return;const {band,mins,al,groups}=VIEW,k=SEL;
+  document.querySelectorAll('#panel .tier').forEach((t,i)=>{t.classList.toggle('sel',i===k);t.querySelector('.th').setAttribute('aria-pressed',i===k)});
+  document.querySelectorAll('#tbar > i').forEach((s,i)=>s.classList.toggle('off',i>k));
+  document.querySelectorAll('#tbar .mk').forEach((m,i)=>m.classList.toggle('sel',i===k));
+  const nm=j=>al[j].filter(x=>x).length,un=mins[k]-(k?mins[k-1]:0),cr=band[2+k]-(k?band[1+k]:0);
+  const c=$('cmp');c.classList.remove('sw-anim');
+  c.innerHTML=`<div class="t">${k?`Da Faixa ${k} para a Faixa ${k+1}`:'Faixa 1, o ponto de partida'}<small>${k?'O que muda se o seller enviar mais':'O mínimo para começar a ganhar crédito'}</small></div>
+  <div class="m"><b>+ ${nf(un)} un.</b><span>unidades${k?' adicionais':''}</span></div>
+  <div class="m"><b>+ ${nf(groups[k].length-(k?groups[k-1].length:0))}</b><span>produtos</span></div>
+  <div class="m"><b>+ ${nf(nm(k)-(k?nm(k-1):0))}</b><span>modelos</span></div>
+  <div class="m"><b class="up">+ ${brl(cr)}</b><span>crédito de Ads</span></div>
+  <div class="m"><b>${(cr/un).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</b><span>por unidade${k?' adicional':''}</span></div>`;
+  if(anim){void c.offsetWidth;c.classList.add('sw-anim')}
+}
+function scenarioText(k){
+  const {shop,band,mins,groups,al}=VIEW;
+  return `Abastece & Ganha · ${MES}\nLoja: ${shop.name}\n\nCenário Faixa ${k+1}: enviar a partir de ${nf(mins[k])} un. = ${brl(band[2+k])} em crédito de Ads\n(${groups[k].length} produtos, ${al[k].filter(x=>x).length} modelos)\n\n`+
+    groups[k].map(g=>`• ${g.name}: ${nf(g.q)} un.`+(g.models.length>1||g.models[0].model!=='Modelo único'?'\n'+g.models.map(v=>`   - ${v.model}: ${nf(v.q)} un.`+(v.pend?' (a nomear)':'')).join('\n'):'')).join('\n');
+}
+const kb=n=>n>=1048576?(n/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MB':Math.max(1,Math.round(n/1024)).toLocaleString('pt-BR')+' KB';
+
+/* ---------- nomeação e envio ---------- */
+function renderSteps(){
+  const {rows,need,band,mins,av,dispTotal,envSum}=VIEW,novos=rows.filter(r=>r.novo),novosUn=novos.reduce((a,r)=>a+r.req,0),nDisp=av.filter(Boolean).length;
+  let a;
+  if(!novos.length)a=`<div><div class="l">ITENS NOVOS A NOMEAR</div><div class="n">Nenhum modelo</div><div class="s">Todos os itens novos desta planilha já estão nomeados.</div></div>`;
+  else{
+    let st=`${nf(novosUn)} un. da necessidade ainda não podem ser enviadas.`,bt=`<button class="btn p" id="upNom">${ic('up')}Upload Planilha de Nomeação</button>`;
+    if(NOM&&NOM.err)st+=`<div class="warn bad" role="alert">${ic('alert')}<span>${esc(NOM.err)}</span></div>`;
+    else if(NOM){const r=NOM.res;
+      st=`<span class="ok">Planilha adaptada pronta.</span> ${r.mantidos} de ${novos.length} modelos encontrados, ${r.removidos} ${r.removidos===1?'linha removida':'linhas removidas'}.`+(r.faltando.length?`<div class="warn">${ic('alert')}<span>${r.faltando.length} ${r.faltando.length>1?'modelos a nomear não estão':'modelo a nomear não está'} nesta planilha.</span></div>`:'');
+      bt=`<button class="btn p" id="dlNom">${ic('down')}Baixar nomeação adaptada</button><button class="link" id="upNom">trocar planilha</button>`}
+    a=`<div><div class="l">ITENS NOVOS A NOMEAR</div><div class="n">${novos.length} ${novos.length>1?'modelos':'modelo'}</div><div class="s">${st}</div></div><div class="dl">${bt}</div>`;
+  }
+  let st2=`Cobrem ${pct(dispTotal/need*100)} da necessidade (${nf(dispTotal)} un.).`,bt2=`<button class="btn p" id="upEnv">${ic('up')}Upload Planilha de Envio</button>`;
+  if(band){const falta=mins.map((m,k)=>m-envSum[k]).map((f,k)=>f>0?`Faixa ${k+1} (faltam ${nf(f)} un.)`:'').filter(Boolean);
+    if(falta.length)st2+=`<div class="warn" role="alert">${ic('alert')}<span>Os itens nomeados hoje não atingem: ${falta.join(', ')}. É necessário nomear os restantes.</span></div>`}
+  if(ENV&&ENV.err)st2+=`<div class="warn bad" role="alert">${ic('alert')}<span>${esc(ENV.err)}</span></div>`;
+  else if(ENV){st2=`<span class="ok">Planilha de envio lida.</span> `+st2;
+    bt2=(band?[0,1,2].map(k=>`<button class="btn sm" data-env="${k}" ${envSum[k]<mins[k]?'disabled title="Os nomeados não atingem esta faixa"':''}><span class="dot" style="background:var(--t${k+1})"></span>Baixar Faixa ${k+1}</button>`).join(''):'')+`<button class="link" id="upEnv">trocar planilha</button>`}
+  const b=`<div><div class="l">ARQUIVO DE ENVIO EM MASSA</div><div class="n">${nDisp} ${nDisp===1?'modelo nomeado':'modelos nomeados'}</div><div class="s">${st2}</div></div><div class="dl">${bt2}</div>`;
+  $('steps').innerHTML=`<div class="step">${a}</div><div class="step">${b}</div>`;
+  if($('upNom'))$('upNom').onclick=()=>$('fileNom').click();
+  if($('dlNom'))$('dlNom').onclick=()=>{download(NOM.res.blob,NOM.file);toast('Nomeação adaptada gerada')};   // mesmo nome: o navegador acrescenta (1), (2)
+  $('upEnv').onclick=()=>$('fileEnv').click();
+  $('steps').querySelectorAll('[data-env]').forEach(bn=>bn.onclick=()=>busy(bn,()=>baixarEnvio(+bn.dataset.env)));
+}
+async function onNom(f){
+  if(!f)return;const shop=VIEW.shop;
+  try{
+    const buf=await f.arrayBuffer(),info=await Motor.lerNomeacao(buf);
+    if(info.itens.length&&shop.id&&!info.itens.some(i=>i.loja.includes(shop.id)))throw new Error('Esta planilha de nomeação é de outro seller ('+(info.itens[0].loja||'loja não identificada')+').');
+    NOM={file:f.name,res:await Motor.nomeacao(buf,new Set(shop.rows.filter(r=>r.novo).map(r=>r.shopSku)))};
+    toast('Planilha de nomeação processada');
+  }catch(e){NOM={file:f.name,err:e.message};toast('Não foi possível usar a planilha de nomeação','err')}
+  renderSteps();
+}
+async function onEnv(f){
+  if(!f)return;
+  try{
+    const buf=await f.arrayBuffer(),info=await Motor.lerEnvio(buf),skus=new Set(info.skus);
+    if(!VIEW.shop.rows.some(r=>skus.has(r.shopSku)))throw new Error('Nenhum item desta planilha de envio está na planilha do DataSuite. Confira se ela é do mesmo seller.');
+    ENV={file:f.name,buf,skus};toast('Planilha de envio processada');
+  }catch(e){ENV={file:f.name,err:e.message,skus:null};toast('Não foi possível usar a planilha de envio','err')}
+  renderLoaded();
+}
+async function baixarEnvio(k){
+  const {rows,al,av}=VIEW,q=new Map();rows.forEach((r,i)=>{if(av[i]&&al[k][i]>0)q.set(r.shopSku,al[k][i])});
+  try{const r=await Motor.envio(ENV.buf,q);download(r.blob,ENV.file.replace(/\.xlsx$/i,'')+' - Faixa '+(k+1)+' ('+r.soma+' un).xlsx');toast('Arquivo de envio da Faixa '+(k+1)+' gerado');return r}
+  catch(e){toast('Não foi possível gerar o arquivo de envio: '+e.message,'err')}
+}
+
+/* ---------- estados da tela ---------- */
+function setState(loaded){
+  $('home').hidden=loaded;$('loaded').hidden=!loaded;$('actions').hidden=!loaded;
+  (loaded?$('quickslot2'):$('quickslot')).appendChild($('quick'));
+  if(!loaded)$('crumb').innerHTML=`<b>${MES}</b><i></i><span>Crédito de Ads por reposição no Full</span>`;
+}
+function falha(m){const e=$('err');e.innerHTML=ic('alert')+'<span>'+esc(m)+'</span>';e.hidden=false}
+async function loadBuffer(buf,name,size){
+  const err=$('err'),drop=$('drop');err.hidden=true;drop.classList.add('loading');$('dropTitle').textContent='Lendo a planilha…';
+  try{
+    const shops=await parseFile(buf);
+    DATA={file:name,size:size||buf.byteLength,shops,cur:0};NOM=ENV=null;SEL=2;
+    setState(true);renderLoaded();
+    $('need').value=nf(VIEW.need);$('sent').value='';quick();
+    toast('Planilha processada: '+VIEW.shop.name+', '+VIEW.rows.length+(VIEW.rows.length>1?' modelos':' modelo'));
+  }catch(e){setState(false);falha(e.message);toast('Não foi possível processar o arquivo','err')}
+  finally{drop.classList.remove('loading');$('dropTitle').textContent='Suba a planilha do DataSuite'}
+}
+window.__load=loadBuffer;
+function onFile(f){if(!f)return;if(!/\.xlsx$/i.test(f.name)){falha('Escolha um arquivo .xlsx (o relatório baixado do DataSuite).');return}f.arrayBuffer().then(b=>loadBuffer(b,f.name,f.size))}
+
 /* ---------- eventos ---------- */
+const rot=(id,i,lg,sm)=>{$(id).innerHTML=ic(i)+'<span class="lg">'+lg+'</span><span class="sm" aria-hidden="true">'+sm+'</span>';$(id).setAttribute('aria-label',lg)};
+rot('copy','copy','Copiar explicação','Explicação');rot('copyCen','list','Copiar cenário','Cenário');rot('pdf','pdf','PDF','PDF');rot('xls','down','Baixar Excel','Excel');
+$('pick').innerHTML=ic('up')+'Escolher planilha';
 $('pick').onclick=()=>$('file').click();
-$('swap').onclick=()=>$('file').click();
 $('file').onchange=e=>{onFile(e.target.files[0]);e.target.value=''};
+$('fileNom').onchange=e=>{onNom(e.target.files[0]);e.target.value=''};
+$('fileEnv').onchange=e=>{onEnv(e.target.files[0]);e.target.value=''};
 const drop=$('drop');
 ['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'||!e.relatedTarget)drop.classList.remove('over')}));
 document.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
 ['need','sent'].forEach(id=>$(id).addEventListener('input',e=>{fmtThousands(e);quick()}));
+$('slider').addEventListener('input',e=>{$('sent').value=nf(+e.target.value);quick()});
 ['m1','m2','m3'].forEach(id=>$(id).addEventListener('input',()=>{quick();if(DATA&&readMetas())renderLoaded()}));
-$('copy').onclick=copyText;
-$('xls').onclick=async()=>{try{download(await makeExcel(),fileBase()+'.xlsx')}catch(e){alert('Não foi possível gerar o Excel: '+e.message)}};
-$('pdf').onclick=()=>{try{download(makePdf(),fileBase()+'.pdf')}catch(e){alert('Não foi possível gerar o PDF: '+e.message)}};
-window.__out={makeExcel,makePdf,explainText};
+$('panel').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;SEL=+b.dataset.k;paintSel(true)});
+$('copy').onclick=()=>copiar(explainText(),'Explicação copiada');
+$('copyCen').onclick=()=>copiar(scenarioText(SEL),'Cenário da Faixa '+(SEL+1)+' copiado');
+$('xls').onclick=e=>busy(e.currentTarget,async()=>{try{download(await makeExcel(),fileBase()+'.xlsx');toast('Excel gerado')}catch(x){toast('Não foi possível gerar o Excel: '+x.message,'err')}});
+$('pdf').onclick=e=>busy(e.currentTarget,async()=>{try{download(makePdf(),fileBase()+'.pdf');toast('PDF gerado')}catch(x){toast('Não foi possível gerar o PDF: '+x.message,'err')}});
+window.__out={makeExcel,makePdf,explainText,scenarioText,onNom,onEnv,baixarEnvio,estado:()=>({NOM,ENV,VIEW,SEL})};
 setState(false);quick();
 </script>
 </body>
