@@ -132,6 +132,7 @@ input[type=range]:disabled{opacity:.4;cursor:not-allowed}
 .mk.dn span{top:calc(100% + 4px)}.mk.up span{bottom:calc(100% + 4px)}
 .mk.sel span{color:var(--accent-hover)}
 .mk b{font-weight:inherit}.mk .sm{display:none}
+.bar.tight .mk .lg{display:none}.bar.tight .mk .sm{display:inline}
 .pin{position:absolute;bottom:calc(100% + 7px);transform:translateX(-50%);font-weight:700;font-size:12.5px;white-space:nowrap;transition:left var(--d-ctx) var(--e-out)}
 .pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;margin-left:-1px;background:var(--accent-hover);border-radius:1px}
 .end{position:absolute;right:0;top:calc(100% + 8px);font-size:12px;font-weight:600}
@@ -143,6 +144,7 @@ input[type=range]:disabled{opacity:.4;cursor:not-allowed}
 .tt tr.hit td:first-child{font-weight:600}
 .st-ok{color:var(--ok)!important;font-weight:600;display:inline-flex;gap:5px;align-items:center}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.sidrow{margin-bottom:14px}.sidrow input{font-size:16px;font-weight:600;padding:9px 12px}.sidrow input::placeholder{font-weight:400;color:#9AA1AB}.sidrow .hint{margin-top:6px}
 details.metas{margin-top:var(--s4)}
 details.metas summary{cursor:pointer;font-weight:600;padding:4px 0}
 .metas .fields{grid-template-columns:repeat(3,1fr);margin-top:8px}
@@ -193,6 +195,8 @@ details.metas summary{cursor:pointer;font-weight:600;padding:4px 0}
 .chip{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:600;border-radius:var(--r-sm);padding:3px 7px;background:var(--page);color:#4A515B;border:1px solid var(--line)}
 .chip.w{background:var(--warn-soft);border-color:#F3DDB0;color:var(--warn-ink);margin-top:10px}
 .chip.n{background:var(--accent-soft);border-color:var(--accent-line);color:#B8371B}
+.chip.x{background:var(--ok-soft);border-color:#CBE9DA;color:#0E6E4A}
+.tagx{color:#0E6E4A;font-weight:600}
 .chip .ic{width:13px;height:13px}
 .tier.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(238,77,45,.14),0 8px 22px -12px rgba(238,77,45,.5)}
 .tier.sel .th{background:var(--accent-soft)}
@@ -312,6 +316,7 @@ footer{margin-top:var(--s5);color:var(--muted);font-size:12.5px;display:flex;jus
 
   <section class="card" id="quick" aria-label="Cálculo rápido">
     <div class="lab" style="margin-top:0">CÁLCULO RÁPIDO</div>
+    <div class="sidrow"><label for="sid">Shop ID (opcional)</label><input id="sid" type="text" inputmode="numeric" autocomplete="off" placeholder="Digite para preencher necessidade e metas do seller"><p class="hint" id="sidHint" aria-live="polite"></p></div>
     <div class="fields">
       <div><label for="need">Necessidade total (un.)</label><input id="need" type="text" inputmode="numeric" autocomplete="off" value="8.129"></div>
       <div><label for="sent">Unidades que o seller vai enviar</label><input id="sent" type="text" inputmode="numeric" autocomplete="off" value="5.000"></div>
@@ -321,15 +326,15 @@ footer{margin-top:var(--s5);color:var(--muted);font-size:12.5px;display:flex;jus
     <details class="metas">
       <summary>Metas por faixa (padrão 50 / 60 / 70%)</summary>
       <div class="fields">
-        <div><label for="m1">Faixa 1, acima de (%)</label><input id="m1" type="text" inputmode="decimal" value="50"></div>
-        <div><label for="m2">Faixa 2, acima de (%)</label><input id="m2" type="text" inputmode="decimal" value="60"></div>
-        <div><label for="m3">Faixa 3, acima de (%)</label><input id="m3" type="text" inputmode="decimal" value="70"></div>
+        <div><label for="m1">Faixa 1, a partir de (%)</label><input id="m1" type="text" inputmode="decimal" value="50"></div>
+        <div><label for="m2">Faixa 2, a partir de (%)</label><input id="m2" type="text" inputmode="decimal" value="60"></div>
+        <div><label for="m3">Faixa 3, a partir de (%)</label><input id="m3" type="text" inputmode="decimal" value="70"></div>
       </div>
-      <p class="hint">Altere só se as metas deste seller forem diferentes. Vale também para os cenários da planilha.</p>
+      <p class="hint">Valem só para o cálculo rápido. Com planilha, as metas vêm da base de elegíveis.</p>
     </details>
   </section>
 
-  <footer><span>Criado por Gabriella Bejo</span><span>Conta o que for recebido no CD em dezembro. Cada modelo conta até a quantidade solicitada.</span></footer>
+  <footer><span>Criado por Gabriella Bejo</span><span>Conta o total recebido no CD em dezembro. Necessidade e metas vêm da base fixada no dia 01.</span></footer>
 </main>
 <div id="toasts"></div>
 
@@ -337,6 +342,7 @@ footer{margin-top:var(--s5);color:var(--muted);font-size:12.5px;display:flex;jus
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="base.js" defer></script>
 <script src="motor.js" defer></script>
 <script>
 /* =====================================================================
@@ -359,8 +365,9 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const toInt=s=>{const d=String(s).replace(/\D/g,'');return d?parseInt(d,10):NaN};
 const bandOf=n=>BANDS.find(b=>n>=b[0]&&n<=b[1]);
 const bandLabel=b=>b[1]===Infinity?nf(b[0])+' un. ou mais':'entre '+nf(b[0])+' e '+nf(b[1])+' un.';
-// "acima de X%": primeira unidade inteira que ultrapassa a meta
-const minsOf=(need,metas)=>metas.map(m=>Math.floor(need*m/100+1e-9)+1);
+// "a partir de X%": primeira unidade inteira que alcança a meta (mesma regra da base de elegíveis)
+const minsOf=(need,metas)=>metas.map(m=>Math.ceil(need*m/100-1e-9));
+const baseDe=id=>(window.BASE&&window.BASE.s[String(id)])||null;   // [necessidade fixada, índice das metas]
 
 let METAS=[50,60,70];
 let NOM=null,ENV=null; // planilhas de nomeação e de envio do seller atual
@@ -416,17 +423,33 @@ async function parseFile(buf){
 
 /* ---------- cenários ---------- */
 const URG={alta:0,media:1,baixa:2},CUR={a:0,b:1,c:2};
-function build(shop,metas){
-  const rows=shop.rows,need=rows.reduce((a,r)=>a+r.req,0),band=bandOf(need);
+const MULT={a:2,b:1.5};   // teto do acréscimo sobre o solicitado, por curva
+function build(shop){
+  const rows=shop.rows,needHoje=rows.reduce((a,r)=>a+r.req,0),base=baseDe(shop.id);
+  // a necessidade e as metas valem as da base (fixadas no dia 01); o DataSuite só diz quais itens e quanto de cada
+  const need=base?base[0]:needHoje,metas=base?window.BASE.combos[base[1]]:null,band=base?bandOf(need):null;
   // pode ser enviado agora: está na planilha de envio (se já subiram) ou consta como nomeado no DataSuite
   const av=rows.map(r=>ENV&&ENV.skus?ENV.skus.has(r.shopSku):r.nomeado);
   const ord=rows.map((r,i)=>i).sort((a,b)=>((av[a]?0:1)-(av[b]?0:1))||((URG[norm(rows[a].urg)]??3)-(URG[norm(rows[b].urg)]??3))||((CUR[norm(rows[a].curva)]??3)-(CUR[norm(rows[b].curva)]??3))||(rows[b].req-rows[a].req));
-  const mins=minsOf(need,metas);
-  const alloc=t=>{const q=rows.map(()=>0);let left=Math.min(t,need);for(const i of ord){if(left<=0)break;const x=Math.min(rows[i].req,left);q[i]=x;left-=x}return q};
+  const mins=metas?minsOf(need,metas):[0,0,0];
+  const cap=rows.map(r=>Math.floor(r.req*(MULT[norm(r.curva)]||1)+1e-9));
+  // ordem: 1) solicitado dos nomeados; 2) acréscimo proporcional em A e B dos nomeados; 3) e 4) o mesmo para os que ainda precisam de nomeação
+  const alloc=t=>{const q=rows.map(()=>0);let left=t;
+    for(const grupo of [ord.filter(i=>av[i]),ord.filter(i=>!av[i])]){
+      for(const i of grupo){if(left<=0)break;const x=Math.min(rows[i].req,left);q[i]=x;left-=x}
+      if(left<=0)break;
+      const folga=grupo.map(i=>cap[i]-rows[i].req),H=folga.reduce((a,b)=>a+b,0);
+      if(!H)continue;
+      if(left>=H){grupo.forEach((i,k)=>q[i]+=folga[k]);left-=H;continue}
+      const raw=folga.map(h=>h*left/H),add=raw.map(Math.floor),resto=left-add.reduce((a,b)=>a+b,0);
+      raw.map((v,k)=>[v-add[k],k]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,resto).forEach(([,k])=>add[k]++);
+      grupo.forEach((i,k)=>q[i]+=add[k]);left=0;break;
+    }
+    return q};
   const al=mins.map(alloc);
-  const groups=al.map(q=>{const m=new Map();for(const i of ord){if(!q[i])continue;const r=rows[i];if(!m.has(r.itemId))m.set(r.itemId,{id:r.itemId,name:r.item,q:0,models:[]});const g=m.get(r.itemId);g.q+=q[i];g.models.push({model:r.model||'Modelo único',q:q[i],pend:!av[i],curva:r.curva,urg:r.urg});if(!av[i])g.pend=true}return [...m.values()]});
-  const dispTotal=rows.reduce((a,r,i)=>a+(av[i]?r.req:0),0),envSum=al.map(q=>q.reduce((a,x,i)=>a+(av[i]?x:0),0));
-  return {shop,rows,ord,need,band,mins,al,groups,metas,av,dispTotal,envSum};
+  const groups=al.map(q=>{const m=new Map();for(const i of ord){if(!q[i])continue;const r=rows[i];if(!m.has(r.itemId))m.set(r.itemId,{id:r.itemId,name:r.item,q:0,models:[]});const g=m.get(r.itemId);g.q+=q[i];const extra=Math.max(0,q[i]-r.req);g.models.push({model:r.model||'Modelo único',q:q[i],pend:!av[i],curva:r.curva,urg:r.urg,extra});if(!av[i])g.pend=true;if(extra)g.extra=true}return [...m.values()]});
+  const dispTotal=rows.reduce((a,r,i)=>a+(av[i]?r.req:0),0),dispMax=rows.reduce((a,r,i)=>a+(av[i]?cap[i]:0),0),envSum=al.map(q=>q.reduce((a,x,i)=>a+(av[i]?x:0),0));
+  return {shop,rows,ord,need,needHoje,elegivel:!!base,band,mins,al,groups,metas,av,cap,dispTotal,dispMax,envSum};
 }
 
 /* ---------- saídas ---------- */
@@ -437,7 +460,7 @@ function explainText(){
   const {shop,need,band,mins,groups,al}=VIEW;
   return `Abastece & Ganha · ${MES}\nLoja: ${shop.name}\n\nSua necessidade de reposição no Full neste mês é de ${nf(need)} un. Conforme o total recebido no CD em dezembro, você ganha crédito de Ads:\n`+
   [0,1,2].map(k=>`• Faixa ${k+1}: a partir de ${nf(mins[k])} un. recebidas = ${brl(band[2+k])} (${groups[k].length} produtos, ${al[k].filter(x=>x).length} modelos na sugestão)`).join('\n')+
-  `\n\nCada modelo conta até a quantidade solicitada; o que passar disso não soma para o crédito. A lista com a sugestão de itens e quantidades para cada faixa segue em anexo. Outra combinação de modelos vale do mesmo jeito, desde que o total da faixa seja atingido.`;
+  `\n\nConta o total de unidades recebidas no CD, somando todos os modelos. A lista com a sugestão de itens e quantidades para cada faixa segue em anexo. Outra combinação de modelos vale do mesmo jeito, desde que o total da faixa seja atingido.`;
 }
 async function makeExcel(){
   const {shop,rows,ord,need,band,mins,al}=VIEW,FILL=['FFFBE3DA','FFF3A48E','FFCF4023'];
@@ -446,9 +469,9 @@ async function makeExcel(){
   ws.columns=[{width:58},{width:30},{width:30},{width:8},{width:11},{width:13},{width:15},{width:15},{width:15}];
   ws.addRow([`Abastece & Ganha · ${MES}`]).font={bold:true,size:14};
   ws.addRow(['Seller',shop.name,'','','','','Faixa 1','Faixa 2','Faixa 3']);
-  ws.addRow(['Necessidade total (un.)',need,'','','','Crédito de Ads',band[2],band[3],band[4]]);
+  ws.addRow(['Necessidade do mês, fixada no dia 01 (un.)',need,'','','','Crédito de Ads',band[2],band[3],band[4]]);
   ws.addRow(['Modelos solicitados',rows.length,'','','','Enviar a partir de',...mins]);
-  ws.addRow([]);
+  ws.addRow([al.some((q,k)=>q.some((x,i)=>x>rows[i].req))?'Quantidades acima do solicitado: acréscimo em curva A (até 2x) e curva B (até 1,5x) para alcançar a faixa.':'']);
   const hd=ws.addRow(['Produto','Modelo','SKU do vendedor','Curva','Urgência','Solicitado','Enviar Faixa 1','Enviar Faixa 2','Enviar Faixa 3']);
   hd.eachCell(c=>{c.fill=fill('FF222222');c.font={bold:true,color:{argb:'FFFFFFFF'}}});
   for(let r=2;r<=4;r++){ws.getCell(r,2).font={bold:true};ws.getCell(r,2).alignment={horizontal:'left'};ws.getCell(r,6).font={bold:true};
@@ -482,14 +505,14 @@ function makePdf(){
   doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(34);doc.text(latin(`Abastece & Ganha · ${MES}`),L,56);
   doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('Plano de envio ao Full para '+latin(shop.name),L,74);
   doc.setFillColor(...RGB[2]);doc.rect(L,84,W,2.5,'F');
-  const facts=[[nf(need)+' un.','necessidade total'],[String(rows.length),'modelos solicitados'],[brl(band[4]),'crédito máximo em Ads']];
+  const facts=[[nf(need)+' un.','necessidade do mês (fixada no dia 01)'],[String(rows.length),'modelos solicitados'],[brl(band[4]),'crédito máximo em Ads']];
   facts.forEach((f,i)=>{const x=L+i*150;doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(34);doc.text(f[0],x,110);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(90);doc.text(f[1],x,123)});
   const bw=(W-16)/3;
   for(let k=0;k<3;k++){const x=L+k*(bw+8);doc.setFillColor(...RGB[k]);doc.roundedRect(x,136,bw,46,4,4,'F');doc.setTextColor(k===2?255:34);
     doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(`Faixa ${k+1} · a partir de ${nf(mins[k])} un.`,x+10,153);
     doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(brl(band[2+k]),x+10,172)}
   doc.setTextColor(50);doc.setFont('helvetica','normal');doc.setFontSize(9.5);
-  const para=doc.splitTextToSize('O crédito depende do total de unidades recebidas no CD em dezembro. Cada modelo conta até a quantidade solicitada; o que passar disso não soma. As colunas abaixo são uma sugestão de envio para cada faixa, e outra combinação de modelos vale do mesmo jeito se o total for atingido.',W);
+  const para=doc.splitTextToSize('O crédito depende do total de unidades recebidas no CD em dezembro, somando todos os modelos. A necessidade do mês foi fixada no dia 01. As colunas abaixo são uma sugestão de envio para cada faixa, e outra combinação de modelos vale do mesmo jeito se o total for atingido.',W);
   doc.text(para,L,202);
   const cut=(s,n)=>s.length>n?s.slice(0,n-3)+'...':s;
   doc.autoTable({startY:202+para.length*12+4,margin:{left:L,right:L,bottom:54},
@@ -554,7 +577,7 @@ function quick(){
   <div class="bar"><div class="fillq" style="width:${cl}%"><i style="flex:${seg[0]};background:var(--t1)"></i><i style="flex:${seg[1]};background:var(--t2)"></i><i style="flex:${seg[2]};background:var(--t3)"></i></div>
   <div class="pin" style="left:${Math.max(4,Math.min(96,share))}%">${pct(share)}</div>
   ${metas.map((m,i)=>`<div class="mk dn" style="left:${m}%"><span>F${i+1}</span></div>`).join('')}</div>
-  <table class="tt">${mins.map((u,i)=>`<tr class="${tier===i+1?'hit':''}"><td><span class="sw" style="background:var(--t${i+1})"></span>Faixa ${i+1} · a partir de ${nf(u)} un. (acima de ${pctS(metas[i])})</td><td>${s>=u?`<span class="st-ok">${ic('check')}Atingida</span>`:`Faltam ${nf(u-s)} un.`}</td><td>${brl(band[2+i])}</td></tr>`).join('')}</table>
+  <table class="tt">${mins.map((u,i)=>`<tr class="${tier===i+1?'hit':''}"><td><span class="sw" style="background:var(--t${i+1})"></span>Faixa ${i+1} · a partir de ${nf(u)} un. (${pctS(metas[i])} da necessidade)</td><td>${s>=u?`<span class="st-ok">${ic('check')}Atingida</span>`:`Faltam ${nf(u-s)} un.`}</td><td>${brl(band[2+i])}</td></tr>`).join('')}</table>
   <p class="hint">Necessidade ${bandLabel(band)}.</p>`;
   LASTCRED=credit;
 }
@@ -562,28 +585,28 @@ function fmtThousands(e){const n=toInt(e.target.value);e.target.value=isNaN(n)?'
 
 /* ---------- planilha carregada ---------- */
 function renderLoaded(){
-  const metas=readMetas()||METAS;METAS=metas;
-  const shop=DATA.shops[DATA.cur];VIEW=build(shop,metas);
-  const {need,band,mins,al,groups,rows,envSum}=VIEW;
+  const shop=DATA.shops[DATA.cur];VIEW=build(shop);
+  const {need,needHoje,elegivel,band,mins,al,groups,rows,envSum,metas}=VIEW;
   const picker=DATA.shops.length>1?`<select id="shopsel" aria-label="Seller">${DATA.shops.map((s,i)=>`<option value="${i}" ${i===DATA.cur?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`:'';
   $('kpis').innerHTML=`<div class="kpi"><div class="l">SELLER</div><div class="n" title="${esc(shop.name)}">${esc(shop.name)}</div><div class="s">${picker||('Shop ID '+esc(shop.id))}</div></div>
-  <div class="kpi"><div class="l">NECESSIDADE DO MÊS</div><div class="n">${nf(need)} <small>un.</small></div><div class="s">${rows.length} ${rows.length>1?'modelos':'modelo'} para abastecer</div></div>
-  <div class="kpi"><div class="l">CRÉDITO MÁXIMO DA FAIXA</div><div class="n">${band?brl(band[4]):'Sem crédito'}</div><div class="s">${band?'Necessidade '+bandLabel(band):'O programa começa em 200 un. de necessidade'}</div></div>`;
+  <div class="kpi"><div class="l">NECESSIDADE DO MÊS</div><div class="n">${nf(need)} <small>un.</small></div><div class="s">${elegivel?'Fixada no dia 01. ':''}DataSuite hoje: ${nf(needHoje)} un. em ${rows.length} ${rows.length>1?'modelos':'modelo'}</div></div>
+  <div class="kpi"><div class="l">CRÉDITO MÁXIMO DA FAIXA</div><div class="n">${band?brl(band[4]):(elegivel?'Sem crédito':'Não elegível')}</div><div class="s">${band?'Necessidade '+bandLabel(band):(elegivel?'O programa começa em 200 un. de necessidade':'Shop ID fora da base de dezembro')}</div></div>`;
   if(DATA.shops.length>1)$('shopsel').onchange=e=>{DATA.cur=+e.target.value;NOM=ENV=null;renderLoaded()};
   $('crumb').innerHTML=`<b>${MES}</b><i></i><span>${esc(shop.name)}</span><i></i><span class="fn" title="${esc(DATA.file)}">${esc(DATA.file)}</span>${DATA.size?'<span>('+kb(DATA.size)+')</span>':''}<i></i><button class="link" id="swap">trocar planilha</button>`;
   $('swap').onclick=()=>$('file').click();
   ['copy','copyCen','pdf','xls'].forEach(id=>$(id).disabled=!band);
   renderSteps();
+  if(!elegivel){$('panel').innerHTML=`<p class="msg" style="margin:0">Este seller (Shop ID ${esc(shop.id)}) não está na base de elegíveis do Abastece &amp; Ganha de dezembro, então não há faixas nem crédito para calcular. Confira se a planilha é do seller certo.</p>`;return}
   if(!band){$('panel').innerHTML=`<p class="msg" style="margin:0">A necessidade deste seller é de ${nf(need)} un. O programa começa em 200 unidades; abaixo disso não há crédito.</p>`;return}
   const tier=k=>{const nv=al[k].filter(x=>x).length,prev=k?new Map(groups[k-1].map(g=>[g.id,g.q])):null,falta=mins[k]-envSum[k];
     return `<div class="tier k${k}"><button class="th" data-k="${k}" aria-pressed="false"><span class="stripe"></span><span class="thin">
       <span class="from"><span class="radio"></span><span>Faixa ${k+1} · a partir de <b>${nf(mins[k])} un.</b></span></span>${k===2?'<span class="badge">Melhor recompensa</span>':''}
       <span class="cl">Crédito de Ads</span><span class="cr">${brl(band[2+k])}</span>
-      <span class="cnt">${groups[k].length} ${groups[k].length>1?'produtos':'produto'} · ${nv} ${nv>1?'modelos':'modelo'} · acima de ${pctS(metas[k])} da necessidade</span>
+      <span class="cnt">${groups[k].length} ${groups[k].length>1?'produtos':'produto'} · ${nv} ${nv>1?'modelos':'modelo'} · ${pctS(metas[k])} da necessidade</span>
       ${falta>0?`<span class="chip w">${ic('alert')}Depende de nomeação: faltam ${nf(falta)} un.</span>`:''}</span></button>
-    <div class="lh"><span>PRODUTO</span><span>ENVIAR (UN.)</span></div>`+groups[k].map(g=>`<details class="g ${prev&&(prev.get(g.id)||0)<g.q?'new':''}"><summary><span class="n">${esc(g.name)}<small>${g.models.length} ${g.models.length>1?'modelos':'modelo'}${g.pend?' · <span class="tagn">inclui modelo a nomear</span>':''}</small></span><span class="q">${nf(g.q)}</span><span class="chev">${ic('chev')}</span></summary><div class="vs">${g.models.map(v=>`<div class="v"><span>${esc(v.model)}<span class="chips">${v.curva?`<span class="chip">Curva ${esc(v.curva)}</span>`:''}${v.urg?`<span class="chip">Urgência ${esc(String(v.urg).toLowerCase())}</span>`:''}${v.pend?'<span class="chip n">A nomear</span>':''}</span></span><span>${nf(v.q)}</span></div>`).join('')}</div></details>`).join('')+'</div>'};
-  $('panel').innerHTML=`<h2>Quanto mais o seller abastece, mais ele ganha</h2><p class="sub">Escolha uma faixa para ver o que muda. A lista de cada faixa é uma sugestão: primeiro os modelos já nomeados, depois urgência alta e curva A.</p>
-  <div class="bar" id="tbar"><i style="width:${metas[0]}%;background:var(--t1)"></i><i style="width:${metas[1]-metas[0]}%;background:var(--t2)"></i><i style="width:${metas[2]-metas[1]}%;background:var(--t3)"></i>
+    <div class="lh"><span>PRODUTO</span><span>ENVIAR (UN.)</span></div>`+groups[k].map(g=>`<details class="g ${prev&&(prev.get(g.id)||0)<g.q?'new':''}"><summary><span class="n">${esc(g.name)}<small>${g.models.length} ${g.models.length>1?'modelos':'modelo'}${g.pend?' · <span class="tagn">inclui modelo a nomear</span>':''}${g.extra?' · <span class="tagx">com acréscimo</span>':''}</small></span><span class="q">${nf(g.q)}</span><span class="chev">${ic('chev')}</span></summary><div class="vs">${g.models.map(v=>`<div class="v"><span>${esc(v.model)}<span class="chips">${v.curva?`<span class="chip">Curva ${esc(v.curva)}</span>`:''}${v.urg?`<span class="chip">Urgência ${esc(String(v.urg).toLowerCase())}</span>`:''}${v.pend?'<span class="chip n">A nomear</span>':''}${v.extra?`<span class="chip x">+${nf(v.extra)} acima do solicitado</span>`:''}</span></span><span>${nf(v.q)}</span></div>`).join('')}</div></details>`).join('')+'</div>'};
+  $('panel').innerHTML=`<h2>Quanto mais o seller abastece, mais ele ganha</h2><p class="sub">Escolha uma faixa para ver o que muda. A lista de cada faixa é uma sugestão: primeiro os modelos já nomeados, depois urgência alta e curva A. Quando o solicitado não alcança a faixa, a sugestão acrescenta unidades de forma proporcional em curva A (até 2x) e curva B (até 1,5x).</p>
+  <div class="bar${metas[2]-metas[0]<16?' tight':''}" id="tbar"><i style="width:${metas[0]}%;background:var(--t1)"></i><i style="width:${metas[1]-metas[0]}%;background:var(--t2)"></i><i style="width:${metas[2]-metas[1]}%;background:var(--t3)"></i>
   ${[0,1,2].map(k=>`<div class="mk ${k===1?'dn':'up'}" style="left:${metas[k]}%"><span><b class="lg">${brl(band[2+k])} · ${nf(mins[k])} un.</b><b class="sm">F${k+1}</b></span></div>`).join('')}<span class="end">Necessidade · ${nf(need)}</span></div>
   <div class="legend"><span><span class="sw" style="background:var(--t1)"></span>Faixa 1 · ${nf(mins[0])} un.</span><span><span class="sw" style="background:var(--t2)"></span>Faixa 2 · mais ${nf(mins[1]-mins[0])} un.</span><span><span class="sw" style="background:var(--t3)"></span>Faixa 3 · mais ${nf(mins[2]-mins[1])} un.</span><span><span class="sw" style="background:#ECEEF1"></span>Restante da necessidade · ${nf(Math.max(0,need-mins[2]))} un.</span><span><span class="sw" style="background:var(--t2);width:3px;border-radius:1px"></span>Barra lateral e "+": entra ou aumenta em relação à faixa anterior</span></div>
   <div class="tiers">${[0,1,2].map(tier).join('')}</div><div class="cmp" id="cmp" aria-live="polite"></div>`;
@@ -613,7 +636,7 @@ const kb=n=>n>=1048576?(n/1048576).toLocaleString('pt-BR',{maximumFractionDigits
 
 /* ---------- nomeação e envio ---------- */
 function renderSteps(){
-  const {rows,need,band,mins,av,dispTotal,envSum}=VIEW,novos=rows.filter(r=>r.novo),novosUn=novos.reduce((a,r)=>a+r.req,0),nDisp=av.filter(Boolean).length;
+  const {rows,need,band,mins,av,dispTotal,dispMax,envSum}=VIEW,novos=rows.filter(r=>r.novo),novosUn=novos.reduce((a,r)=>a+r.req,0),nDisp=av.filter(Boolean).length;
   let a;
   if(!novos.length)a=`<div><div class="l">ITENS NOVOS A NOMEAR</div><div class="n">Nenhum modelo</div><div class="s">Todos os itens novos desta planilha já estão nomeados.</div></div>`;
   else{
@@ -624,9 +647,9 @@ function renderSteps(){
       bt=`<button class="btn p" id="dlNom">${ic('down')}Baixar nomeação adaptada</button><button class="link" id="upNom">trocar planilha</button>`}
     a=`<div><div class="l">ITENS NOVOS A NOMEAR</div><div class="n">${novos.length} ${novos.length>1?'modelos':'modelo'}</div><div class="s">${st}</div></div><div class="dl">${bt}</div>`;
   }
-  let st2=`Cobrem ${pct(dispTotal/need*100)} da necessidade (${nf(dispTotal)} un.).`,bt2=`<button class="btn p" id="upEnv">${ic('up')}Upload Planilha de Envio</button>`;
+  let st2=`Somam ${nf(dispTotal)} un. solicitadas`+(dispMax>dispTotal?`; com o acréscimo em curvas A e B chegam a ${nf(dispMax)} un.`:'.'),bt2=`<button class="btn p" id="upEnv">${ic('up')}Upload Planilha de Envio</button>`;
   if(band){const falta=mins.map((m,k)=>m-envSum[k]).map((f,k)=>f>0?`Faixa ${k+1} (faltam ${nf(f)} un.)`:'').filter(Boolean);
-    if(falta.length)st2+=`<div class="warn" role="alert">${ic('alert')}<span>Os itens nomeados hoje não atingem: ${falta.join(', ')}. É necessário nomear os restantes.</span></div>`}
+    if(falta.length)st2+=`<div class="warn" role="alert">${ic('alert')}<span>Os itens nomeados hoje não atingem, mesmo com o acréscimo: ${falta.join(', ')}. É necessário nomear os restantes.</span></div>`}
   if(ENV&&ENV.err)st2+=`<div class="warn bad" role="alert">${ic('alert')}<span>${esc(ENV.err)}</span></div>`;
   else if(ENV){st2=`<span class="ok">Planilha de envio lida.</span> `+st2;
     bt2=(band?[0,1,2].map(k=>`<button class="btn sm" data-env="${k}" ${envSum[k]<mins[k]?'disabled title="Os nomeados não atingem esta faixa"':''}><span class="dot" style="background:var(--t${k+1})"></span>Baixar Faixa ${k+1}</button>`).join(''):'')+`<button class="link" id="upEnv">trocar planilha</button>`}
@@ -675,7 +698,7 @@ async function loadBuffer(buf,name,size){
     const shops=await parseFile(buf);
     DATA={file:name,size:size||buf.byteLength,shops,cur:0};NOM=ENV=null;SEL=2;
     setState(true);renderLoaded();
-    $('need').value=nf(VIEW.need);$('sent').value='';quick();
+    $('need').value=nf(VIEW.need);$('sent').value='';$('sid').value=VIEW.elegivel?VIEW.shop.id:'';$('sidHint').textContent='';if(VIEW.metas)['m1','m2','m3'].forEach((x,i)=>$(x).value=VIEW.metas[i]);quick();
     toast('Planilha processada: '+VIEW.shop.name+', '+VIEW.rows.length+(VIEW.rows.length>1?' modelos':' modelo'));
   }catch(e){setState(false);falha(e.message);toast('Não foi possível processar o arquivo','err')}
   finally{drop.classList.remove('loading');$('dropTitle').textContent='Suba a planilha do DataSuite'}
@@ -697,7 +720,10 @@ const drop=$('drop');
 document.addEventListener('drop',e=>onFile(e.dataTransfer.files[0]));
 ['need','sent'].forEach(id=>$(id).addEventListener('input',e=>{fmtThousands(e);quick()}));
 $('slider').addEventListener('input',e=>{$('sent').value=nf(+e.target.value);quick()});
-['m1','m2','m3'].forEach(id=>$(id).addEventListener('input',()=>{quick();if(DATA&&readMetas())renderLoaded()}));
+['m1','m2','m3'].forEach(id=>$(id).addEventListener('input',quick));
+$('sid').addEventListener('input',e=>{const id=e.target.value.replace(/\D/g,'');e.target.value=id;const b=baseDe(id),h=$('sidHint');
+  if(b){const m=window.BASE.combos[b[1]];$('need').value=nf(b[0]);['m1','m2','m3'].forEach((x,i)=>$(x).value=m[i]);h.textContent='Seller elegível. Necessidade fixada de '+nf(b[0])+' un., metas '+m.join(' / ')+'%.';quick()}
+  else h.textContent=id.length>=8?'Este Shop ID não está na base de elegíveis de dezembro.':''});
 $('panel').addEventListener('click',e=>{const b=e.target.closest('.th');if(!b)return;SEL=+b.dataset.k;paintSel(true)});
 $('copy').onclick=()=>copiar(explainText(),'Explicação copiada');
 $('copyCen').onclick=()=>copiar(scenarioText(SEL),'Cenário da Faixa '+(SEL+1)+' copiado');
